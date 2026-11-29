@@ -286,7 +286,7 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
 \end{solution}
 \begin{solution}
         L'algorithme s'arrête car tous les sommets ont été atteints. On voit bien que seules 5 arêtes ont été nécessaires. On remarque que l'ACM n'est pas unique dans ce cas comme on aurait pu choisir l'arête verticale tout à gauche du poids 4 au lieu de l'autre arête du poids 4.
-        Si on a le choix entre plusieures arêtes qui ont le même poids on peut prendre celle qu'on veut. Si l'arête avec le plus petit poids reli un sommet qui est déjà atteint avant alors on ne l'ajoute pas pour ne pas créer de cycle. \\
+        Le choix entre des arêtes de même poids est arbitraire. Toute arête formant un cycle (deux sommets reliés par deux chemins différents) est ignorée. \\
         Par exemple après l'étape 4 le plus petit poids (3) serait entre les sommets E et F, mais ils sont déjà reliés avec d'autres arêtes donc on ne prends cette arête.
     \end{solution}
 \end{Exercice}
@@ -352,7 +352,7 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
         Pour trouver les éléments (1) à (3), il faut raisonner de la façon suivante :
         \begin{enumerate}
             \item Trouvez le sommet relié à vous qui a le degré le plus élevé. Sommet B dans le graphe.
-            \item Premièrement, les 2 personnes doivent être mes amis donc reliées à moi, mais de  plus elles doivent être reliées entre elles. Par conséquent, cela correspond à un cycle dans le graphe. Il y a autant d'amis qui se connaissent que de cycles dans le graphe. Ami A et B dans le graphe.
+            \item Premièrement, les 2 personnes doivent être mes amis donc reliées à moi, mais de  plus elles doivent être reliées entre elles. Par conséquent, cela correspond à un cycle de longueur 3 (arêtes) dans le graphe. Il y a autant d'amis qui se connaissent que de cycles dans le graphe: Ami A et B dans le graphe.
             \item Il ne doit pas y avoir d'arêtes me reliant avec l'ami de mon ami. Sommet B dans le graphe.
         \end{enumerate}
         
