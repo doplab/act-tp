@@ -130,12 +130,12 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
 
 
 \section{Arbre couvrant minimum (ACM) — Minimum Spanning tree (MST)}
-    Nous allons maintenant nous intéresser à \textbf{l'algorithme de Kruskal}. Ce dernier s'applique uniquement aux \textbf{weighted graphs}~(ou graphes pondérés) et non orientés. Ces derniers sont des graphes où les arêtes ont des poids, représentant par exemple une distance. L'algorithme de Kruskal a pour but de trouver un \textbf{arbre couvrant minimum} (ACM). Un graphe connexe est un graphe dans lequel il existe au moins un chemin entre n'importe quelle paire de sommets. Un arbre couvrant minimum S=(V',E') de G=(V,E) est un sous-graphe connexe de G tel que\!:
+    Nous allons maintenant nous intéresser à \textbf{l'algorithme de Kruskal}. Ce dernier s'applique uniquement aux \textbf{weighted graphs}~(ou graphes pondérés) et non orientés. Ces derniers sont des graphes où les arêtes ont des poids, représentant par exemple une distance. L'algorithme de Kruskal a pour but de trouver un \textbf{arbre couvrant minimum} (ACM). Un graphe connexe est un graphe dans lequel il existe au moins un chemin entre n'importe quelle paire de sommets. Un arbre couvrant minimum $S=(V',E')$ de $G=(V,E)$ est un sous-graphe connexe de $G$ tel que\!:
     \begin{enumerate}
-        \item V' = V, c'est-à-dire que tous les sommets de G sont aussi dans S
-        \item (V',E') ne contient pas de cycle (pas de cycle dans S)
-        \item S est le graphe satisfaisant (1) et (2) et ayant la plus petite somme des poids
-        \item Pour chaque paire de sommets dans G, S contient le chemin \textit{minimax} entre ces deux sommets. Le chemin \textit{minimax} est un chemin pour lequel le poids de l'arête la plus lourde est minimisé.
+        \item $V' = V$, c'est-à-dire que tous les sommets de $G$ sont aussi dans $S$
+        \item $(V',E')$ ne contient pas de cycle (pas de cycle dans $S$)
+        \item $S$ est le graphe satisfaisant (1) et (2) et ayant la plus petite somme des poids
+        \item Pour chaque paire de sommets dans $G$, $S$ contient le chemin \textit{minimax} entre ces deux sommets. Le chemin \textit{minimax} est un chemin pour lequel le poids de l'arête la plus lourde est minimisé.
     \end{enumerate}
     
 \begin{Exercice}[5 minutes] \textbf{Algorithme de Kruskal\!: Papier}\\
@@ -286,8 +286,8 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
 \end{solution}
 \begin{solution}
         L'algorithme s'arrête car tous les sommets ont été atteints. On voit bien que seules 5 arêtes ont été nécessaires. On remarque que l'ACM n'est pas unique dans ce cas comme on aurait pu choisir l'arête verticale tout à gauche du poids 4 au lieu de l'autre arête du poids 4.
-        Le choix entre des arêtes de même poids est arbitraire. Toute arête formant un cycle (deux sommets reliés par deux chemins différents) est ignorée. \\
-        Par exemple après l'étape 4 le plus petit poids (3) serait entre les sommets E et F, mais ils sont déjà reliés avec d'autres arêtes donc on ne prends cette arête.
+        Le choix entre des arêtes de même poids est arbitraire. Toute arête formant un cycle (deux sommets reliés par deux chemins différents) est ignorée. 
+        Par exemple, après l'étape 4, l'arête de poids minimal (3) relie les sommets E et F qui sont déjà reliés par un chemin, donc on n'ajoute pas cette arête.
     \end{solution}
 \end{Exercice}
 \begin{Exercice}[30 minutes] \textbf{Lecture du code — Algorithme de Kruskal\!: Python}\\
