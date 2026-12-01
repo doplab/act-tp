@@ -485,7 +485,28 @@ Image 2: \\
 
 Récemment embauché par la CIA, vous êtes à la recherche d'un individu se cachant dans une des villes suivantes : Bleu, Orange, Noir, Gris, Vert et Jaune. Votre mission, si vous l'acceptez, est de créer un Quad-Tree qui vous permettra de géolocaliser le criminel de façon efficace. Vous trouverez ci-dessous une carte de villes. Créez le Quad-Tree et rétablissez la justice.\\
 
-\includegraphics[]{img/Quad-Tree 3.PNG}
+\begin{tikzpicture}[x=0.75bp, y=-0.75bp, line width=1.5bp]
+    % Coordinates follow the original image, with the origin at the top left.
+    \definecolor{cityBlue}{RGB}{68,114,196}
+    \definecolor{cityBlueOutline}{RGB}{47,82,143}
+    \definecolor{cityOrange}{RGB}{237,125,49}
+    \definecolor{cityOrangeOutline}{RGB}{174,90,33}
+    \definecolor{cityGray}{RGB}{165,165,165}
+    \definecolor{cityGrayOutline}{RGB}{120,120,120}
+    \definecolor{cityGreen}{RGB}{112,173,71}
+    \definecolor{cityGreenOutline}{RGB}{80,126,50}
+    \definecolor{cityYellow}{RGB}{255,192,0}
+    \definecolor{cityYellowOutline}{RGB}{188,140,0}
+
+    \path[use as bounding box] (0,0) rectangle (565,523);
+    \draw[black] (5,4) rectangle (560,517);
+    \draw[draw=cityBlueOutline, fill=cityBlue] (149,132) circle[radius=9];
+    \draw[draw=cityOrangeOutline, fill=cityOrange] (491.5,68.5) circle[radius=10.5];
+    \draw[draw=black, fill=black] (491.5,201.5) circle[radius=10.5];
+    \draw[draw=cityGrayOutline, fill=cityGray] (323.5,292.5) circle[radius=10.5];
+    \draw[draw=cityGreenOutline, fill=cityGreen] (385.5,352.5) circle[radius=10.5];
+    \draw[draw=cityYellowOutline, fill=cityYellow] (353.5,453.5) circle[radius=10.5];
+\end{tikzpicture}
 \begin{conseil}
     Commencez par diviser la carte de la ville de façon adéquate puis construisez le graphe.\\
     
