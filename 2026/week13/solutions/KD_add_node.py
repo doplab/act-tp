@@ -1,5 +1,3 @@
-# Question 6
-
 def add_node(node, point, k, cutaxis=0):
     # Si le noeud n'existe pas, nous sommes donc dans une feuille, et il faut créer le noeud
     if node is None:
