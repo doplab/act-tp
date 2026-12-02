@@ -62,18 +62,21 @@
 \titre
 \cours{Algorithmes spatiaux}
 
-Le but de cette séance est de comprendre les caractéristiques des données spatiales et les structures de données couramment utilisées pour les manipuler. Lors de cette séance, nous implémenterons des algorithmes de manipulation de structures de données spatiales présentés en cours. Au terme de la séance, l'étudiant sera en mesure d'utiliser plusieurs algorithmes spatiaux pour résoudre des problèmes de base de façon efficiente.\\
+Le but de cette séance est de comprendre les caractéristiques des données spatiales et les structures de données couramment utilisées pour les manipuler. Lors de cette séance, vous implémenterez des algorithmes de manipulation de structures de données spatiales. Au terme de la séance, vous serez capable d'utiliser plusieurs algorithmes spatiaux pour résoudre des problèmes de base de façon efficiente.\\
 
 \section{Nearest-Neighbor}
-Dans cette section, nous allons implémenter une recherche du plus proche voisin. Le but de cette méthode est de trouver le voisin le plus proche du point de départ en tenant compte de ce point de ``départ" et un ensemble de points. Nous allons implémenter cet algorithme et ensuite l'étendre à un algorithme des ``k plus proches voisins'' (recherche des k voisins les plus proches plutôt que du seul voisin le plus proche). Les points seront représentés par des tuples construits de la manière suivante : point = (1,2) où 1 est l'abscisse et 2 l'ordonnée.\\
+Vous allez implémenter un algorithme de recherche du plus proche voisin. À partir d'un point de référence et d'un ensemble de points, cet algorithme détermine le point de l'ensemble le plus proche du point de référence. Vous l'étendrez ensuite à la recherche des $k$ plus proches voisins. \\
+
+Chaque point sera représenté par un tuple de coordonnées $(x, y)$. Par exemple, $p = (1, 2)$ représente le point d'abscisse 1 et d'ordonnée 2. \\
+
 Nous vous recommandons de traiter les questions dans l'ordre.\\
 
-\begin{Exercice}[5 minutes]\textbf{Python — La fonction de distance}\\
+\begin{Exercice}[5 minutes] [Python] La fonction de distance\\
 
-Pour implémenter notre recherche, nous avons besoin d'écrire une fonction permettant de calculer la distance entre 2 points. Ecrivez une fonction qui permet de calculer la distance entre 2 points.\\
+Pour la recherche du plus proche voisin, nous avons besoin d'écrire une fonction permettant de calculer la distance entre deux points. Ecrivez une fonction qui permet de calculer la distance entre deux points.\\
 
 \begin{conseil}
-    Soit 2 points en 2 dimensions $({x_1},{y_1})$ et $({x_2},{y_2})$, la distance euclidienne entre ces 2 points est donnée par : $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$. En Python, la fonction permettant de faire une racine carrée est \lstinline{sqrt} de la librairie \lstinline{math}. Pour mettre au carré, on utilise \lstinline{nombre\*\*2}.
+    Soit deux points en 2-dimensions $({x_1},{y_1})$ et $({x_2},{y_2})$, la distance euclidienne entre ces deux points est donnée par: $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$. En Python, \lstinline{math.sqrt} de la bibliothèque \lstinline{math} calcule la racine carrée d'un nombre. Pour mettre au carré, on utilise \lstinline{nombre\*\*2}.
 \end{conseil}
 
 \begin{solution}
@@ -82,15 +85,15 @@ Pour implémenter notre recherche, nous avons besoin d'écrire une fonction perm
 \end{solution}
 \end{Exercice}
 
-\begin{Exercice}[10 minutes]\textbf{Python — Nearest-neighbor search}\\
+\begin{Exercice}[10 minutes] [Python] Nearest-neighbor search\\
 
 Implémentez la recherche du voisin le plus proche. Cette dernière fonctionne de la façon suivante:
 \begin{enumerate}
-    \item Créez une fonction qui prend comme arguments une liste de points et un point de départ.
+    \item Créez une fonction qui prend comme arguments une liste de points et un point de référence.
     \item Gérez le cas où la liste de points est vide.
-    \item Traversez chaque point.
-    \item Pour chaque point, calculez la distance entre ce point et le point de départ.
-    \item Retournez un tuple contenant les coordonnées du point le plus proche sous forme d'un tuple et la distance — par exemple: $((x, y), dist)$.
+    \item Traversez la liste de points.
+    \item Pour chaque point, calculez la distance entre ce point et le point de référence.
+    \item Retournez un tuple contenant un tuple avec les coordonnées du point le plus proche et la distance — par exemple: $((x, y), dist)$.
 \end{enumerate}
     
 \begin{conseil}
