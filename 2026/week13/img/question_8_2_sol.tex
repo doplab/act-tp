@@ -1,0 +1,56 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=0.75bp,
+    y=-0.75bp,
+    inner sep=0pt,
+    outer sep=0pt,
+    tree node/.style={circle, draw=treeOutline, line width=1.4bp,
+        minimum size=26.25bp},
+    branch/.style={tree node, fill=black},
+    empty leaf/.style={tree node, fill=white},
+    edge/.style={draw=black, line width=0.75bp,
+        -{Latex[length=9bp, width=7.5bp]}}
+]
+    \definecolor{treeOutline}{RGB}{49,87,149}
+    \definecolor{cityBlue}{RGB}{49,84,141}
+    \definecolor{cityOrange}{RGB}{195,90,32}
+    \definecolor{cityGray}{RGB}{165,165,165}
+    \definecolor{cityGreen}{RGB}{25,175,84}
+    \definecolor{cityYellow}{RGB}{253,191,45}
+
+    % The origin is at the top left. Nodes at each depth share a height.
+    \path[use as bounding box] (0,0) rectangle (1040,430);
+    \node[branch] (root) at (327.5,42.5) {};
+
+    % Children are ordered NW, NE, SW, SE from left to right.
+    \node[tree node, fill=cityBlue] (nw) at (61.5,194.5) {};
+    \node[branch] (ne) at (327.5,194.5) {};
+    \node[empty leaf] (sw) at (553.5,194.5) {};
+    \node[branch] (se) at (871.5,194.5) {};
+
+    \node[empty leaf] (ne-nw) at (277.5,276.5) {};
+    \node[tree node, fill=cityOrange] (ne-ne) at (327.5,276.5) {};
+    \node[empty leaf] (ne-sw) at (389.5,276.5) {};
+    \node[tree node, fill=black] (ne-se) at (453.5,276.5) {};
+
+    \node[branch] (se-nw) at (787.5,276.5) {};
+    \node[empty leaf] (se-ne) at (871.5,276.5) {};
+    \node[tree node, fill=cityYellow] (se-sw) at (945.5,276.5) {};
+    \node[empty leaf] (se-se) at (1009.5,276.5) {};
+
+    \node[tree node, fill=cityGray] (se-nw-nw) at (681.5,368.5) {};
+    \node[empty leaf] (se-nw-ne) at (791.5,368.5) {};
+    \node[empty leaf] (se-nw-sw) at (871.5,368.5) {};
+    \node[tree node, fill=cityGreen] (se-nw-se) at (965.5,368.5) {};
+
+    \foreach \quadrant in {nw,ne,sw,se} {
+        \draw[edge] (root) -- (\quadrant);
+        \draw[edge] (ne) -- (ne-\quadrant);
+        \draw[edge] (se) -- (se-\quadrant);
+        \draw[edge] (se-nw) -- (se-nw-\quadrant);
+    }
+\end{tikzpicture}
+\end{document}

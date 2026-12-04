@@ -1,0 +1,52 @@
+\documentclass[tikz,border=0pt]{standalone}
+
+\begin{document}
+\begin{tikzpicture}[x=0.75bp, y=-0.75bp]
+    \definecolor{partitionBlue}{RGB}{68,114,196}
+    \definecolor{cityBlue}{RGB}{68,114,196}
+    \definecolor{cityBlueOutline}{RGB}{47,82,143}
+    \definecolor{cityOrange}{RGB}{237,125,49}
+    \definecolor{cityOrangeOutline}{RGB}{174,90,33}
+    \definecolor{cityGray}{RGB}{165,165,165}
+    \definecolor{cityGrayOutline}{RGB}{120,120,120}
+    \definecolor{cityGreen}{RGB}{112,173,71}
+    \definecolor{cityGreenOutline}{RGB}{80,126,50}
+    \definecolor{cityYellow}{RGB}{255,192,0}
+    \definecolor{cityYellowOutline}{RGB}{188,140,0}
+
+    % Coordinates follow the reference image, with the origin at the top left.
+    \path[use as bounding box] (0,0) rectangle (431,403);
+
+    \begin{scope}[draw=partitionBlue, line width=0.5bp]
+        % Divide the map into NW, NE, SW, SE quadrants.
+        \draw (215,4) -- (215,395);
+        \draw (3,199.5) -- (426,199.5);
+
+        % Subdivide NE and SE, the two quadrants containing several cities.
+        \draw (318.5,4) -- (318.5,395);
+        \draw (215,108.5) -- (426,108.5);
+        \draw (215,293.5) -- (426,293.5);
+
+        % Subdivide the NW child of SE to separate Gray and Green.
+        \draw (268,199.5) -- (268,293.5);
+        \draw (215,246.5) -- (318.5,246.5);
+    \end{scope}
+
+    \draw[black, line width=0.75bp] (3,4) rectangle (426,395);
+
+    \begin{scope}[line width=1.25bp]
+        \draw[draw=cityBlueOutline, fill=cityBlue]
+            (112.5,101.5) circle[radius=7.25];
+        \draw[draw=cityOrangeOutline, fill=cityOrange]
+            (373.5,52.5) circle[radius=8];
+        \draw[draw=black, fill=black]
+            (373.5,154.5) circle[radius=8];
+        \draw[draw=cityGrayOutline, fill=cityGray]
+            (245,223.5) circle[radius=8];
+        \draw[draw=cityGreenOutline, fill=cityGreen]
+            (293,269.5) circle[radius=8];
+        \draw[draw=cityYellowOutline, fill=cityYellow]
+            (268,346.5) circle[radius=8];
+    \end{scope}
+\end{tikzpicture}
+\end{document}

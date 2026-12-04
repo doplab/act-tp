@@ -11,7 +11,16 @@
 \newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 
 
-\usetikzlibrary{trees,positioning, shapes.multipart}
+\usetikzlibrary{trees,positioning, shapes.multipart, fit}
+
+% Image encadrée avec une étiquette (texte blanc sur fond noir) dans le coin supérieur gauche
+\newcommand{\imageetiquetee}[3][1]{%
+\begin{tikzpicture}
+  \node[inner sep=0.3cm] (img) {\includegraphics[scale=#1]{#3}};
+  \node[anchor=south west, fill=black, text=white, font=\small\bfseries, inner sep=3pt] (etiquette) at (img.north west) {#2};
+  \node[draw, thick, inner sep=0pt, fit=(img)(etiquette)] {};
+\end{tikzpicture}%
+}
 
 
 \newcommand{\vertcirc}{%
@@ -371,11 +380,11 @@ Encodez les images ci-dessous dans un Quad-Tree.\\
 \textbf{Image 1} & \textbf{Image 2} \\
 \hline
 \adjustbox{margin=0.3cm}{
-\includegraphics[]{img/Quad-Tree 1.PNG}
+\includegraphics[]{img/question_7_1.png}
 }
 &
 \adjustbox{margin=0.3cm}{
-\includegraphics[]{img/Quad-Tree 2.PNG}
+\includegraphics[]{img/question_7_2.png}
 }
 \\
 \hline
@@ -388,11 +397,12 @@ Encodez les images ci-dessous dans un Quad-Tree.\\
     \textbf{Indice :} Votre arbre devrait avoir une profondeur de 2 et disposer de 16 feuilles.
 \end{conseil}
 \begin{solution}
-Image 1 :\\
-    \includegraphics[scale=0.65]{img/Quad-Tree 1 solution.pdf}\\
-    
-Image 2: \\
-    \includegraphics[scale=0.65]{img/Quad-Tree 2 solution.pdf}
+    \begin{center}
+        \imageetiquetee[0.65]{Image 1}{img/question_7_1_sol.pdf}
+
+        \bigskip
+        \imageetiquetee[0.65]{Image 2}{img/question_7_2_sol.pdf}
+    \end{center}
 \end{solution}
 \end{Exercice}
 \begin{Exercice}[5 minutes]\textbf{Une mission capitale : Papier \optionnel}\\
@@ -429,13 +439,13 @@ Récemment embauché par la CIA, vous êtes à la recherche d'un individu se cac
 \begin{solution}
     Voici la division de la carte qui permet de construire le Quad-Tree :\\
     
-    \includegraphics[]{img/Quad-Tree 3 solution 1.PNG}\\
+    \includegraphics[]{img/question_8_1_sol.pdf}\\
     
     Le Quad-Tree qui en résulte :\\
     
-    \includegraphics[scale=0.65]{img/Quad-Tree 3 solution 2.1.png}\\
+    \includegraphics[scale=0.45]{img/question_8_2_sol.pdf}\\
     
-    Note : Un rond blanc correspond à un quadrant vide.
+    Note: Un rond blanc correspond à un quadrant vide.
     
 \end{solution}
 \end{Exercice}
