@@ -171,6 +171,14 @@ Voir la démonstration des TP pour la visualisation de la construction d'un arbr
 \begin{Exercice}[10 minutes]\textbf{KD-Tree, un échauffement : Papier}\\
 Vous trouverez ci-dessous une liste de 10 points nommés de A à J. En partant d'un KD-Tree vide, insérez-les un par un dans l'ordre alphabétique (A, B, C, \ldots, J) à l'aide de l'algorithme \texttt{Add} de la Question 4, puis dessinez la séparation de l'espace qui en résulte.
 
+\begin{conseil}
+La première division se fait de façon verticale ($\text{cutaxis} = 0$, axe $x$). Le premier point inséré (A) devient la racine, puis chaque nouveau point descend dans l'arbre jusqu'à un emplacement vide. Les nœuds se situant au même niveau divisent l'espace selon le même axe. Attention au cas d'égalité : un point dont la coordonnée est égale à celle du nœud selon l'axe de découpe va dans le sous-arbre gauche ($\leq$).
+\end{conseil}
+
+\begin{attention}
+On construit l'arbre en appelant \texttt{Add} de manière itérative, en partant d'un arbre vide : $\text{root} \leftarrow \text{Add}(\text{root}, A, 0)$, puis $\text{root} \leftarrow \text{Add}(\text{root}, B, 0)$, \ldots, jusqu'à $\text{root} \leftarrow \text{Add}(\text{root}, J, 0)$. La forme de l'arbre dépend de l'ordre d'insertion des points.
+\end{attention}
+
 \begin{tikzpicture}[scale=0.30]
 
 % --- style for coordinate labels ---
@@ -230,13 +238,6 @@ Vous trouverez ci-dessous une liste de 10 points nommés de A à J. En partant d
 
 \end{tikzpicture}
 
-\begin{conseil}
-La première division se fait de façon verticale ($\text{cutaxis} = 0$, axe $x$). Le premier point inséré (A) devient la racine, puis chaque nouveau point descend dans l'arbre jusqu'à un emplacement vide. Les nœuds se situant au même niveau divisent l'espace selon le même axe. Attention au cas d'égalité : un point dont la coordonnée est égale à celle du nœud selon l'axe de découpe va dans le sous-arbre gauche ($\leq$).
-\end{conseil}
-
-\begin{attention}
-On construit l'arbre en appelant \texttt{Add} de manière itérative, en partant d'un arbre vide : $\text{root} \leftarrow \text{Add}(\text{root}, A, 0)$, puis $\text{root} \leftarrow \text{Add}(\text{root}, B, 0)$, \ldots, jusqu'à $\text{root} \leftarrow \text{Add}(\text{root}, J, 0)$. La forme de l'arbre dépend de l'ordre d'insertion des points.
-\end{attention}
 \begin{solution}
 Voici le KD-Tree obtenu en insérant les points dans l'ordre A, B, \ldots, J :
 
@@ -333,23 +334,8 @@ Contrairement à une construction par médiane, l'arbre obtenu par insertions su
 
 L'objectif de cet exercice est d'écrire une fonction permettant d'ajouter un nœud à un KD-Tree. Les nœuds sont sous la forme $[(x,y)$, enfant à gauche, enfant à droite$]$, $x$ et $y$ étant les coordonnées du nœud considéré. Chaque enfant peut être soit un nœud ou une feuille. Complétez le code contenu dans le fichier \lstinline{Question6.py}. \newline 
 
-Voici le pseudo-code permettant d'ajouter un nœud à un KD-Tree:
-    \begin{algorithm}[H]
-        \caption{AddKDTree($\text{node}, \text{point}, k, \text{cutaxis}$)}
-    \begin{algorithmic}[1]
-    \If{$\text{node} = \text{NIL}$}
-        \State $\text{new\_node} \leftarrow \text{KDNode}(\text{point})$    \State \textbf{return} $\text{new\_node}$
-    \EndIf
-    \If{$\text{point}[\text{cutaxis}] \leq \text{node}.\text{point}[\text{cutaxis}]$} \Comment{Insert into the left (lesser) subtree}
-        \State $\text{new\_cutaxis} \leftarrow (\text{cutaxis} + 1) \pmod k$
-        \State $\text{node}.\text{left} \leftarrow \text{AddKDTree}(\text{node}.\text{left}, \text{point}, k, \text{new\_cutaxis})$
-    \Else
-        \State $\text{new\_cutaxis} \leftarrow (\text{cutaxis} + 1) \pmod k$
-        \State $\text{node}.\text{right} \leftarrow \text{AddKDTree}(\text{node}.\text{right}, \text{point}, k, \text{new\_cutaxis})$
-    \EndIf
-    \State \textbf{return} $\text{node}$
-    \end{algorithmic}
-    \end{algorithm}
+Référez-vous au pseudo-code permettant d'ajouter un nœud à un KD-Tree de la question 4.
+
 \begin{attention}
 Afin de simplifier la question, vous ne devez pas créer une classe \texttt{KDNode} pour représenter les nœuds. Chaque nœud est représenté comme une liste. Donc, quand vous transformez le pseudocode, \texttt{node.point} sera \texttt{node[0]}, \texttt{node.left} sera \texttt{node[1]}, et \texttt{node.right} sera \texttt{node[2]}.
 \end{attention}
@@ -409,6 +395,12 @@ Encodez les images ci-dessous dans un Quad-Tree.\\
 
 Récemment embauché par la CIA, vous êtes à la recherche d'un individu se cachant dans une des villes suivantes : Bleu, Orange, Noir, Gris, Vert et Jaune. Votre mission, si vous l'acceptez, est de créer un Quad-Tree qui vous permettra de géolocaliser le criminel de façon efficace. Vous trouverez ci-dessous une carte de villes. Créez le Quad-Tree et rétablissez la justice.\\
 
+\begin{conseil}
+    Commencez par diviser la carte de la ville de façon adéquate puis construisez le graphe.\\
+    
+    \textbf{Remarque: }Les différentes branches de l'arbre n'auront pas toutes la même profondeur.
+\end{conseil}
+
 \begin{tikzpicture}[x=0.75bp, y=-0.75bp, line width=1.5bp]
     % Coordinates follow the original image, with the origin at the top left.
     \definecolor{cityBlue}{RGB}{68,114,196}
@@ -431,17 +423,13 @@ Récemment embauché par la CIA, vous êtes à la recherche d'un individu se cac
     \draw[draw=cityGreenOutline, fill=cityGreen] (385.5,352.5) circle[radius=10.5];
     \draw[draw=cityYellowOutline, fill=cityYellow] (353.5,453.5) circle[radius=10.5];
 \end{tikzpicture}
-\begin{conseil}
-    Commencez par diviser la carte de la ville de façon adéquate puis construisez le graphe.\\
-    
-    \textbf{Remarque: }Les différentes branches de l'arbre n'auront pas toutes la même profondeur.
-\end{conseil}
+
 \begin{solution}
     Voici la division de la carte qui permet de construire le Quad-Tree :\\
     
-    \includegraphics[]{img/question_8_1_sol.pdf}\\
+    \includegraphics[scale=1.15]{img/question_8_1_sol.pdf}\\
     
-    Le Quad-Tree qui en résulte :\\
+    Le Quad-Tree qui en résulte:\\
     
     \includegraphics[scale=0.45]{img/question_8_2_sol.pdf}\\
     
