@@ -1,0 +1,57 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=0.75bp,
+    y=-0.75bp,
+    inner sep=0pt,
+    outer sep=0pt,
+    branch/.style={circle, draw=treeOutline, fill=black,
+        minimum size=12.75bp, line width=0.5bp},
+    leaf/.style={rectangle, draw=treeOutline, minimum size=12bp,
+        line width=0.5bp},
+    black leaf/.style={leaf, fill=black},
+    white leaf/.style={leaf, fill=white},
+    edge/.style={draw=black, line width=0.6bp,
+        -{Latex[length=4.5bp, width=3.75bp]}}
+]
+    \definecolor{treeOutline}{RGB}{40,71,130}
+    % Coordinates follow the reference image, with the origin at the top left.
+    \path[use as bounding box] (0,0) rectangle (609,185);
+
+    \node[branch] (root) at (243.5,39.5) {};
+    \node[branch] (nw) at (110.5,115) {};
+    \node[branch] (ne) at (243.5,117.5) {};
+    \node[branch] (sw) at (356.5,115) {};
+    \node[branch] (se) at (515.5,111.5) {};
+
+    % Children are ordered NW, NE, SW, SE from left to right.
+    \node[black leaf] (nw-nw) at (28,161) {};
+    \node[black leaf] (nw-ne) at (94,161) {};
+    \node[black leaf] (nw-sw) at (133,161) {};
+    \node[white leaf] (nw-se) at (176,161) {};
+
+    \node[black leaf] (ne-nw) at (216,161) {};
+    \node[black leaf] (ne-ne) at (244,161) {};
+    \node[white leaf] (ne-sw) at (274,161) {};
+    \node[white leaf] (ne-se) at (315,161) {};
+
+    \node[black leaf] (sw-nw) at (342,161) {};
+    \node[white leaf] (sw-ne) at (368,161) {};
+    \node[black leaf] (sw-sw) at (398,161) {};
+    \node[black leaf] (sw-se) at (428,161) {};
+
+    \node[white leaf] (se-nw) at (474,161) {};
+    \node[white leaf] (se-ne) at (516,161) {};
+    \node[black leaf] (se-sw) at (553,161) {};
+    \node[black leaf] (se-se) at (591,161) {};
+
+    \foreach \quadrant in {nw,ne,sw,se} {
+        \draw[edge] (root) -- (\quadrant);
+        \foreach \child in {nw,ne,sw,se} {
+            \draw[edge] (\quadrant) -- (\quadrant-\child);
+        }
+    }
+\end{tikzpicture}
+\end{document}
