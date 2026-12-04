@@ -130,28 +130,27 @@ Note: Pour que votre programme fonctionne, écrivez votre algorithme dans le mê
 
 \begin{Exercice}[5 minutes] Lecture du code — Ajout d'un point dans un KD-Tree
 
-\begin{algorithm}
-\caption{Add($\text{node}, \text{point}, \text{cutaxis}$)}
-\label{alg:kdtree-add}
-\begin{algorithmic}[1]
-\If{$\text{node} = \text{NIL}$}
-    \State $\text{node} \leftarrow \text{CREATE-NODE}()$ \Comment{Create a new leaf}
-    \State $\text{node}.\text{point} \leftarrow \text{point}$
+\begin{algorithm}[H]
+        \caption{AddKDTree($\text{node}, \text{point}, k, \text{cutaxis}$)}
+    \begin{algorithmic}[1]
+    \If{$\text{node} = \text{NIL}$}
+        \State $\text{new\_node} \leftarrow \text{KDNode}(\text{point})$    \State \textbf{return} $\text{new\_node}$
+    \EndIf
+    \If{$\text{point}[\text{cutaxis}] \leq \text{node}.\text{point}[\text{cutaxis}]$} \Comment{Insert into the left (lesser) subtree}
+        \State $\text{new\_cutaxis} \leftarrow (\text{cutaxis} + 1) \pmod k$
+        \State $\text{node}.\text{left} \leftarrow \text{AddKDTree}(\text{node}.\text{left}, \text{point}, k, \text{new\_cutaxis})$
+    \Else
+        \State $\text{new\_cutaxis} \leftarrow (\text{cutaxis} + 1) \pmod k$
+        \State $\text{node}.\text{right} \leftarrow \text{AddKDTree}(\text{node}.\text{right}, \text{point}, k, \text{new\_cutaxis})$
+    \EndIf
     \State \textbf{return} $\text{node}$
-\EndIf
-\If{$\text{point}[\text{cutaxis}] \leq \text{node}.\text{point}[\text{cutaxis}]$} \Comment{Insert into the left subtree}
-    \State $\text{node}.\text{left} \leftarrow \text{Add}(\text{node}.\text{left}, \text{point}, (\text{cutaxis} + 1) \bmod k)$
-\Else \Comment{Insert into the right subtree}
-    \State $\text{node}.\text{right} \leftarrow \text{Add}(\text{node}.\text{right}, \text{point}, (\text{cutaxis} + 1) \bmod k)$
-\EndIf
-\State \textbf{return} $\text{node}$
-\end{algorithmic}
+    \end{algorithmic}
 \end{algorithm}
 
 \begin{conseil}
 Cet algorithme ajoute récursivement un point de dimension $k$ dans un arbre KD (KD-Tree). Les points sont représentés comme des tuples de longueur $k$: l'axe $x$ correspond à l'indice 0, l'axe $y$ à l'indice 1, etc. À chaque nœud, on compare la coordonnée du point à insérer à celle du point du nœud selon l'axe de découpe courant (\texttt{cutaxis}): si elle est inférieure ou égale, on descend dans le sous-arbre gauche, sinon dans le sous-arbre droit.\\
 
-En descendant d'un niveau, l'axe de découpe passe à l'axe suivant (modulo le nombre de dimensions $k$), de sorte que tous les nœuds d'un même niveau divisent l'espace selon le même axe. Lorsqu'on atteint un emplacement vide (NIL), on y crée un nouveau nœud contenant le point. Pour construire un arbre à partir d'une liste de points, on part d'un arbre vide ($\text{root} = \text{NIL}$) et on appelle $\text{root} \leftarrow \text{Add}(\text{root}, p_i, 0)$ pour chaque point $p_i$, l'un après l'autre.
+En descendant d'un niveau, l'axe de découpe passe à l'axe suivant (modulo le nombre de dimensions $k$), de sorte que tous les nœuds d'un même niveau divisent l'espace selon le même axe. Lorsqu'on atteint un emplacement vide (NIL), on y crée un nouveau nœud contenant le point. Pour construire un arbre à partir d'une liste de points, on part d'un arbre vide ($\text{root} = \text{NIL}$) et on appelle $\text{root} \leftarrow \text{Add}(\text{root}, p_i, k, 0)$ pour chaque point $p_i$, l'un après l'autre.
 \end{conseil}
 
 \begin{solution}
@@ -396,7 +395,7 @@ Image 2: \\
     \includegraphics[scale=0.65]{img/Quad-Tree 2 solution.PNG}
 \end{solution}
 \end{Exercice}
-\begin{Exercice}[10 minutes]\textbf{Une mission capitale : Papier \optionnel}\\
+\begin{Exercice}[5 minutes]\textbf{Une mission capitale : Papier \optionnel}\\
 
 Récemment embauché par la CIA, vous êtes à la recherche d'un individu se cachant dans une des villes suivantes : Bleu, Orange, Noir, Gris, Vert et Jaune. Votre mission, si vous l'acceptez, est de créer un Quad-Tree qui vous permettra de géolocaliser le criminel de façon efficace. Vous trouverez ci-dessous une carte de villes. Créez le Quad-Tree et rétablissez la justice.\\
 

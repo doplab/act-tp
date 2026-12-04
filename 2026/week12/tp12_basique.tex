@@ -72,7 +72,7 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
 
     Pour un graphe non pondéré, \lstinline{M[i][j]} vaut $1$ s'il existe une arête du sommet $i$ vers le sommet $j$, et $0$ sinon. Par exemple, la première ligne, \lstinline{[0,1,1,0,0,0]}, correspond au sommet $A$. Les $1$ aux indices $1$ et $2$ indiquent que $A$ a une arête vers $B$ et une autre vers $C$. \\
 
-    Pour un graphe pondéré (weighted graph), \lstinline{M[i][j]} peut contenir le poids de l'arête de $i$ vers $j$. On peut utiliser une valeur spéciale comme \lstinline{None} pour signaler l'absence d'arête, ce qui permet aussi de représenter une arête de poids $0$. \\
+    Pour un graphe pondéré (weighted graph), \lstinline{M[i][j]} contient le poids de l'arête de $i$ vers $j$. On peut utiliser une valeur spéciale comme \lstinline{None} pour signaler l'absence d'arête, ce qui permet aussi de représenter une arête de poids $0$. \\
 
     Dans un graphe dirigé (directed graph), chaque sens est représenté séparément. Dans la liste d'adjacence, $B$ figure parmi les voisins de $A$, ce qui indique une arête de $A$ vers $B$. L'absence de $A$ dans la liste des voisins de $B$ indique qu'il n'y a pas d'arête directe dans l'autre sens.
 
