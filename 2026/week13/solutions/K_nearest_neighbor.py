@@ -24,6 +24,7 @@ def nearest_neighbor(ref, point_set):  # ref correspond au point de référence,
 
 # Question 3
 def k_nearest_neighbor(ref, point_set, k):
+    point_set = point_set.copy()  # on travaille sur une copie pour ne pas modifier la liste d'entrée
     k_nearest_nei = []
 
     for j in range(min(k,len(point_set))):  # A chaque itération, on applique l'algorithme du nearest neighbor mais sur un ensemble de points réduit

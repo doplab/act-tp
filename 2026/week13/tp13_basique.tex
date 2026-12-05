@@ -82,7 +82,7 @@ Nous vous recommandons de traiter les questions dans l'ordre.\\
 
 \begin{Exercice}[5 minutes] [Python] La fonction de distance\\
 
-Pour la recherche du plus proche voisin, nous avons besoin d'écrire une fonction permettant de calculer la distance entre deux points. Ecrivez une fonction qui permet de calculer la distance entre deux points.\\
+Pour la recherche du plus proche voisin, nous avons besoin d'écrire une fonction permettant de calculer la distance entre deux points. Écrivez une fonction qui calcule la \textbf{distance euclidienne} entre deux points.\\
 
 \begin{conseil}
     Soit deux points en 2-dimensions $({x_1},{y_1})$ et $({x_2},{y_2})$, la distance euclidienne entre ces deux points est donnée par: $\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$. En Python, \lstinline{math.sqrt} de la bibliothèque \lstinline{math} calcule la racine carrée d'un nombre. Pour mettre au carré, on utilise \lstinline{nombre\*\*2}.
@@ -137,7 +137,12 @@ Note: Pour que votre programme fonctionne, écrivez votre algorithme dans le mê
 
 \section{K-dimensional tree}
 
-\begin{Exercice}[5 minutes] Lecture du code — Ajout d'un point dans un KD-Tree
+\begin{Exercice}[5 minutes] Lecture du code — Ajout d'un point dans un KD-Tree\\
+Lisez le pseudo-code ci-dessous, puis répondez par écrit aux deux questions suivantes :
+\begin{enumerate}
+    \item Que retourne l'algorithme lorsque $\text{node}$ vaut NIL ?
+    \item Comment l'axe de découpe est-il choisi pour l'appel récursif suivant ?
+\end{enumerate}
 
 \begin{algorithm}[H]
         \caption{AddKDTree($\text{node}, \text{point}, k, \text{cutaxis}$)}
@@ -163,6 +168,10 @@ En descendant d'un niveau, l'axe de découpe passe à l'axe suivant (modulo le n
 \end{conseil}
 
 \begin{solution}
+\begin{enumerate}
+    \item Lorsque $\text{node}$ vaut NIL, on a atteint un emplacement vide : l'algorithme crée un nouveau nœud contenant $\text{point}$ et le retourne. Ce nœud devient une feuille de l'arbre.
+    \item L'axe de découpe de l'appel suivant est $(\text{cutaxis} + 1) \bmod k$ : on passe à l'axe suivant et on revient à l'axe $0$ après le dernier axe.
+\end{enumerate}
 Voir la démonstration des TP pour la visualisation de la construction d'un arbre KD.
 \end{solution}
 
@@ -176,7 +185,7 @@ La première division se fait de façon verticale ($\text{cutaxis} = 0$, axe $x$
 \end{conseil}
 
 \begin{attention}
-On construit l'arbre en appelant \texttt{Add} de manière itérative, en partant d'un arbre vide : $\text{root} \leftarrow \text{Add}(\text{root}, A, 0)$, puis $\text{root} \leftarrow \text{Add}(\text{root}, B, 0)$, \ldots, jusqu'à $\text{root} \leftarrow \text{Add}(\text{root}, J, 0)$. La forme de l'arbre dépend de l'ordre d'insertion des points.
+On construit l'arbre en appelant \texttt{Add} de manière itérative, en partant d'un arbre vide : $\text{root} \leftarrow \text{Add}(\text{root}, A, k, 0)$, puis $\text{root} \leftarrow \text{Add}(\text{root}, B, k, 0)$, \ldots, jusqu'à $\text{root} \leftarrow \text{Add}(\text{root}, J, k, 0)$, avec $k = 2$ ici. La forme de l'arbre dépend de l'ordre d'insertion des points.
 \end{attention}
 
 \begin{tikzpicture}[scale=0.30]

@@ -64,7 +64,7 @@ Un laboratoire de criminalistique numérique construit un réseau isolé (\texti
     Pour commencer, chaque poste est relié par un câble à son plus proche voisin.
 
     \begin{enumerate}
-        \item Écrivez une fonction \lstinline{plus_proche_voisin(nom, postes)} qui retourne le nom du poste le plus proche du poste \lstinline{nom}, sans compter le poste \lstinline{nom} lui-même.
+        \item Écrivez une fonction \lstinline{plus_proche_voisin(nom, postes)} qui retourne le nom du poste le plus proche du poste \lstinline{nom}, sans compter le poste \lstinline{nom} lui-même. On suppose qu'il y a au moins deux postes ($n \geq 2$), sinon un poste n'a pas de voisin.
         \item Écrivez une fonction \lstinline{graphe_plus_proche_voisin(postes)} qui relie chaque poste à son plus proche voisin et qui retourne le graphe obtenu sous la forme d'une liste de contiguïté (adjacency list) : un dictionnaire qui associe le nom de chaque poste à la liste des noms de ses voisins. Comme un câble fonctionne dans les deux sens, si $u$ est relié à $v$, alors $v$ doit se trouver dans la liste de $u$ \textbf{et} $u$ dans la liste de $v$. Un même voisin ne doit pas apparaître deux fois dans une liste.
     \end{enumerate}
 
@@ -105,7 +105,7 @@ Un laboratoire de criminalistique numérique construit un réseau isolé (\texti
     \begin{enumerate}
         \item Codez la fonction \lstinline{bfs(graph, start)} de la série 12. Elle retourne la liste des sommets atteignables depuis le sommet \lstinline{start}.
         \item Écrivez une fonction \lstinline{trouver_racines(graphe)} qui retourne un dictionnaire \lstinline{racine} associant à chaque sommet sa \textbf{racine}. Parcourez les sommets dans l'ordre du dictionnaire. Si un sommet $s$ n'a pas encore de racine, lancez un BFS depuis $s$ : tous les sommets atteignables depuis $s$ reçoivent $s$ comme racine. Par exemple, tous les sommets atteignables depuis $A$ ont $A$ pour racine.
-        \item À l'aide du dictionnaire \lstinline{racine}, déterminez le nombre de composantes connexes et si une image disque acquise en $A$ peut être envoyée au poste $D$.
+        \item Écrivez une fonction \lstinline{nombre_composantes(racine)} qui retourne le nombre de composantes connexes à partir du dictionnaire \lstinline{racine}. Ensuite, déterminez si une image disque acquise en $A$ peut être envoyée au poste $D$.
     \end{enumerate}
 
     Deux sommets ont la même racine si et seulement s'ils appartiennent à la même composante connexe. Chaque composante connexe forme donc un \textbf{ensemble disjoint} (disjoint set), comme dans l'algorithme de Kruskal, et sa racine joue le rôle du représentant renvoyé par \textsc{Find-Set} : $u$ et $v$ sont dans le même ensemble si et seulement si \lstinline{racine[u] == racine[v]}.
@@ -113,7 +113,7 @@ Un laboratoire de criminalistique numérique construit un réseau isolé (\texti
     \lstinputlisting{code/advanced/composantes.py}
 
     \begin{conseil}
-        Pour le BFS, reprenez les étapes de la série 12 : une \lstinline{queue}, une liste \lstinline{visited} et une liste \lstinline{order}, toutes initialisées avec le sommet de départ.\\
+        Pour le BFS, reprenez les étapes de la série 12 : une \lstinline{queue} et une liste \lstinline{visited}, toutes deux initialisées avec le sommet de départ, et une liste \lstinline{order} initialisée avec une liste vide (le sommet de départ y est ajouté lorsqu'il est retiré de la \lstinline{queue}).\\
 
         Pour \lstinline{trouver_racines}, commencez avec un dictionnaire vide et utilisez \lstinline{if sommet not in racine} pour savoir si un sommet a déjà une racine. Le nombre de composantes est le nombre de racines différentes : \lstinline{set(racine.values())} ne garde qu'un exemplaire de chaque racine.
     \end{conseil}
