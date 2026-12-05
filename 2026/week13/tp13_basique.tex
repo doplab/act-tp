@@ -164,7 +164,7 @@ Lisez le pseudo-code ci-dessous, puis répondez par écrit aux deux questions su
 \begin{conseil}
 Cet algorithme ajoute récursivement un point de dimension $k$ dans un arbre KD (KD-Tree). Les points sont représentés comme des tuples de longueur $k$: l'axe $x$ correspond à l'indice 0, l'axe $y$ à l'indice 1, etc. À chaque nœud, on compare la coordonnée du point à insérer à celle du point du nœud selon l'axe de découpe courant (\texttt{cutaxis}): si elle est inférieure ou égale, on descend dans le sous-arbre gauche, sinon dans le sous-arbre droit.\\
 
-En descendant d'un niveau, l'axe de découpe passe à l'axe suivant (modulo le nombre de dimensions $k$), de sorte que tous les nœuds d'un même niveau divisent l'espace selon le même axe. Lorsqu'on atteint un emplacement vide (NIL), on y crée un nouveau nœud contenant le point. Pour construire un arbre à partir d'une liste de points, on part d'un arbre vide ($\text{root} = \text{NIL}$) et on appelle $\text{root} \leftarrow \text{Add}(\text{root}, p_i, k, 0)$ pour chaque point $p_i$, l'un après l'autre.
+En descendant d'un niveau, l'axe de découpe passe à l'axe suivant (modulo le nombre de dimensions $k$), de sorte que tous les nœuds d'un même niveau divisent l'espace selon le même axe. Lorsqu'on atteint un emplacement vide (NIL), on y crée un nouveau nœud contenant le point. Pour construire un arbre à partir d'une liste de points, on part d'un arbre vide ($\text{root} = \text{NIL}$) et on appelle $\text{root} \leftarrow \text{AddKDTree}(\text{root}, p_i, k, 0)$ pour chaque point $p_i$, l'un après l'autre.
 \end{conseil}
 
 \begin{solution}
@@ -178,14 +178,14 @@ Voir la démonstration des TP pour la visualisation de la construction d'un arbr
 \end{Exercice}
 
 \begin{Exercice}[10 minutes]\textbf{KD-Tree, un échauffement : Papier}\\
-Vous trouverez ci-dessous une liste de 10 points nommés de A à J. En partant d'un KD-Tree vide, insérez-les un par un dans l'ordre alphabétique (A, B, C, \ldots, J) à l'aide de l'algorithme \texttt{Add} de la Question 4, puis dessinez la séparation de l'espace qui en résulte.
+Vous trouverez ci-dessous une liste de 10 points nommés de A à J. En partant d'un KD-Tree vide, insérez-les un par un dans l'ordre alphabétique (A, B, C, \ldots, J) à l'aide de l'algorithme \texttt{AddKDTree} de la Question 4, puis dessinez la séparation de l'espace qui en résulte.
 
 \begin{conseil}
 La première division se fait de façon verticale ($\text{cutaxis} = 0$, axe $x$). Le premier point inséré (A) devient la racine, puis chaque nouveau point descend dans l'arbre jusqu'à un emplacement vide. Les nœuds se situant au même niveau divisent l'espace selon le même axe. Attention au cas d'égalité : un point dont la coordonnée est égale à celle du nœud selon l'axe de découpe va dans le sous-arbre gauche ($\leq$).
 \end{conseil}
 
 \begin{attention}
-On construit l'arbre en appelant \texttt{Add} de manière itérative, en partant d'un arbre vide : $\text{root} \leftarrow \text{Add}(\text{root}, A, k, 0)$, puis $\text{root} \leftarrow \text{Add}(\text{root}, B, k, 0)$, \ldots, jusqu'à $\text{root} \leftarrow \text{Add}(\text{root}, J, k, 0)$, avec $k = 2$ ici. La forme de l'arbre dépend de l'ordre d'insertion des points.
+On construit l'arbre en appelant \texttt{AddKDTree} de manière itérative, en partant d'un arbre vide : $\text{root} \leftarrow \text{AddKDTree}(\text{root}, A, k, 0)$, puis $\text{root} \leftarrow \text{AddKDTree}(\text{root}, B, k, 0)$, \ldots, jusqu'à $\text{root} \leftarrow \text{AddKDTree}(\text{root}, J, k, 0)$, avec $k = 2$ ici. La forme de l'arbre dépend de l'ordre d'insertion des points.
 \end{attention}
 
 \begin{tikzpicture}[scale=0.30]
