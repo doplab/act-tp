@@ -1,0 +1,323 @@
+\documentclass[aspectratio=169, 11pt]{beamer}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{tikz}
+\usepackage[dvipsnames]{xcolor}
+% \usetheme[progressbar=frametitle]{metropolis}
+\usetikzlibrary{shapes, arrows}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{fadings}
+
+
+
+% --- Preamble & Fonts ---
+
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+
+\newcommand{\vertcirc}{%
+\begin{tikzpicture}[baseline=-0.5ex, line width=0.8pt]
+  \draw (0,0) circle (0.35em);
+  \draw (0,-0.6em) -- (0,0.6em);
+\end{tikzpicture}%
+}
+
+\newcommand{\horcirc}{%
+\begin{tikzpicture}[baseline=-0.5ex, line width=0.8pt]
+  \draw (0,0) circle (0.35em);
+  \draw (-0.6em,0) -- (0.6em,0);
+\end{tikzpicture}%
+}
+
+
+\definecolor{DarkBlueContour}{RGB}{0, 0, 150}
+\definecolor{LightBlueFill}{RGB}{173, 216, 230}
+
+
+% --- TikZ & Beamer Overlay Setup ---
+% \tikzstyle{point}=[circle, fill=blue, inner sep=2.5pt]
+\tikzset{
+    alt/.code args={<#1>#2#3}{%
+        \alt<#1>{\pgfkeysalso{#2}}{\pgfkeysalso{#3}}%
+    },
+    highlight/.style args={<#1>}{%
+        alt=<#1>{ fill opacity = 1,
+            draw opacity = 1
+        }{ fill opacity = 0.2, draw opacity = 0.2
+        }
+    },
+    point/.style args={<#1>}{%
+        alt=<#1>{ circle,
+            fill=blue,
+            inner sep=2.5pt
+        }{ circle, 
+            fill=blue, 
+            fill opacity = 0.25, 
+            draw opacity = 0.2,
+            inner sep = 2.5pt
+        }
+    },
+    pt/.style = {
+        circle,
+        fill=blue,
+        inner sep=2.5pt
+    },
+    ptfade/.style = {
+        circle, 
+        fill=blue, 
+        fill opacity = 0.25, 
+        draw opacity = 0.2,
+        inner sep = 2.5pt
+    },
+    % Point inserted by Add at overlay #1: green at #1, blue afterwards, faded before
+    ptstate/.style={%
+        alt=<#1>{pt, fill=ForestGreen}{alt=<#1->{pt}{ptfade}}
+    },
+    lblstate/.style={%
+        alt=<#1->{}{text opacity=0.3}
+    },
+    % The style for edges
+    edge/.style={
+        thick, 
+        black!70,
+        >=latex,
+        opacity=0.3
+    },
+    vertex/.style = {
+        circle,
+        draw=DarkBlueContour,
+        fill=LightBlueFill,
+        minimum size=20pt,
+        inner sep=0pt,
+        fill opacity=0.3,
+        draw opacity = 0.3,
+    }
+}
+
+\tikzset{
+  bnode/.style={
+    draw,
+    rectangle split,
+    rectangle split horizontal,
+    rectangle split parts=2,
+    text width=0.5cm, 
+     align=center,
+    minimum width=2cm,
+    minimum height=0.8cm,
+    inner sep=2pt,
+    thick,
+    font=\bfseries
+  },
+  level 1/.style={sibling distance=4cm, level distance=1.8cm},
+  level 2/.style={sibling distance=2cm, level distance=1.8cm},
+  level 3/.style={sibling distance=1.5cm, level distance=1.8cm},
+  edge from parent/.style={
+    draw,
+    ->,
+    thick
+  }
+}
+
+\title{Arbre KD — KD-Tree}
+\subtitle{Construction par appels successifs à Add}
+\author{Algorithmes et Pensée Computationnelle \newline \newline  {\small UNIL — École des Sciences Criminelles}}
+\date{}
+
+
+\begin{tikzfadingfrompicture}[name=fade right]
+    \shade[left color=transparent!0, right color=transparent!100] 
+        (0,0) rectangle (2,2);
+\end{tikzfadingfrompicture}
+
+\newcommand{\fadedsepline}{
+    \begin{tikzpicture}
+        \fill[
+            blue!80!black, % Define the line color
+            path fading=fade right, % Apply the custom fading
+            shading angle=0 % Ensures the fading is applied horizontally
+        ] 
+        % Coordinates: (x-start, y-start) rectangle (x-end, y-end)
+        (0, 0) rectangle (\linewidth, 0.03cm); 
+    \end{tikzpicture}
+}
+
+% --- define Styles for Points ---
+% Style for the main data points (filled blue)
+\tikzstyle{data_point}=[circle, fill=blue, inner sep=2.5pt]
+% Style for the x-axis projection mark (unfilled blue circle)
+\tikzstyle{projection_mark}=[circle, draw=blue, thick, inner sep=2pt, fill=white]
+    
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+
+\begin{frame}{Pseudocode de l'algorithme d'ajout}
+\begin{algorithm}[H]
+\caption{Add($\text{node}, \text{point}, \text{cutaxis}$)}
+\label{alg:kdtree-add}
+\begin{algorithmic}[1]
+\If{$\text{node} = \text{NIL}$}
+    \State $\text{node} \leftarrow \text{CREATE-NODE}()$ \Comment{Create a new leaf}
+    \State $\text{node}.\text{point} \leftarrow \text{point}$
+    \State \textbf{return} $\text{node}$
+\EndIf
+\If{$\text{point}[\text{cutaxis}] \leq \text{node}.\text{point}[\text{cutaxis}]$} \Comment{Insert into the left subtree}
+    \State $\text{node}.\text{left} \leftarrow \text{Add}(\text{node}.\text{left}, \text{point}, (\text{cutaxis} + 1) \bmod k)$
+\Else \Comment{Insert into the right subtree}
+    \State $\text{node}.\text{right} \leftarrow \text{Add}(\text{node}.\text{right}, \text{point}, (\text{cutaxis} + 1) \bmod k)$
+\EndIf
+\State \textbf{return} $\text{node}$
+\end{algorithmic}
+\end{algorithm}
+\vspace*{-0.4cm}
+{\small $k$ est la dimension des points. L'axe $x$ correspond à l'indice 0 et l'axe $y$ à l'indice 1, donc pour $p = (3, 7)$ on a $p[0] = 3$ et $p[1] = 7$.}
+\end{frame}
+
+\begin{frame}{Exemple d'appel}
+
+ \begin{exampleblock}{Remarque}
+Dans cet exemple, nous prenons $k$=2 et $points = [A, B, C, D, E, F] = [(1, 2), (2, 4), (4, 1), (5, 3),$ $(7, 7), (8, 6)]$. Pour rappel, $k$ est la dimension des points dans la liste $points$.
+\end{exampleblock}
+\vspace*{0.3cm}
+\fadedsepline
+On construit l'arbre dans le bloc (méthode en Java) \texttt{main} en partant d'un arbre vide, puis en appelant Add une fois pour chaque point, dans l'ordre de la liste :
+\begin{algorithmic}
+\State $\text{root} \leftarrow \text{NIL}$
+\For{\textbf{each} $p \in \text{points}$}
+    \State $\text{root} \leftarrow \text{Add}(\text{root}, p, 0)$ \Comment{cutaxis $= 0$ : on commence toujours par l'axe $x$}
+\EndFor
+\end{algorithmic}
+\vspace*{0.2cm}
+On omet \texttt{root} afin de simplifier le dessin de l'arbre.
+
+\end{frame}
+
+
+\begin{frame}\frametitle{%
+    \only<1>{Appel 1 : $\text{root} \leftarrow \text{Add}(\text{root}, A, 0)$}%
+    \only<2>{Appel 2 : $\text{root} \leftarrow \text{Add}(\text{root}, B, 0)$}%
+    \only<3>{Appel 3 : $\text{root} \leftarrow \text{Add}(\text{root}, C, 0)$}%
+    \only<4>{Appel 4 : $\text{root} \leftarrow \text{Add}(\text{root}, D, 0)$}%
+    \only<5>{Appel 5 : $\text{root} \leftarrow \text{Add}(\text{root}, E, 0)$}%
+    \only<6>{Appel 6 : $\text{root} \leftarrow \text{Add}(\text{root}, F, 0)$}%
+}
+
+\begin{minipage}{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.6]
+
+    % --- 1. Draw the Grid ---
+    \draw[step=1cm, very thin, gray!50] (0,0) grid (9,8);
+
+    % --- 2. Draw the Axes ---
+    \draw[->, thick] (0,0) -- (9.5,0) node[right] {$x$};
+    \draw[->, thick] (0,0) -- (0,8.5) node[above] {$y$};
+
+    % --- 3. Add Ticks and Labels to the Axes ---
+    \foreach \x in {1,...,9}
+        \draw (\x,0.1) -- (\x,-0.1) node[below] {$\x$};
+    \foreach \y in {1,...,8}
+        \draw (0.1,\y) -- (-0.1,\y) node[left] {$\y$};
+
+    % --- 4. Region (empty leaf) in which the new point is inserted ---
+    \only<1>{\fill[blue!20, opacity=0.35] (0, 0) rectangle (9, 8);}  % empty tree: whole space
+    \only<2>{\fill[blue!20, opacity=0.35] (1, 0) rectangle (9, 8);}  % x > 1
+    \only<3>{\fill[blue!20, opacity=0.35] (1, 0) rectangle (9, 4);}  % x > 1, y <= 4
+    \only<4>{\fill[blue!20, opacity=0.35] (4, 0) rectangle (9, 4);}  % x > 4, y <= 4
+    \only<5>{\fill[blue!20, opacity=0.35] (1, 4) rectangle (9, 8);}  % x > 1, y > 4
+    \only<6>{\fill[blue!20, opacity=0.35] (7, 4) rectangle (9, 8);}  % x > 7, y > 4
+
+    % --- 5. Cutting line created by each inserted point ---
+    \only<1->{\draw[dashed, very thick, ForestGreen] (1, 0.1) -- (1, 8);}  % A : x = 1
+    \only<2->{\draw[dashed, very thick, ForestGreen] (1, 4) -- (9, 4);}    % B : y = 4
+    \only<3->{\draw[dashed, very thick, ForestGreen] (4, 0.1) -- (4, 4);}  % C : x = 4
+    \only<4->{\draw[dashed, very thick, ForestGreen] (4, 3) -- (9, 3);}    % D : y = 3
+    \only<5->{\draw[dashed, very thick, ForestGreen] (7, 4) -- (7, 8);}    % E : x = 7
+    \only<6->{\draw[dashed, very thick, ForestGreen] (7, 6) -- (9, 6);}    % F : y = 6
+
+    % --- 6. Points (the last number is the call that inserts the point) ---
+    \foreach \x/\y/\lab/\i in {1/2/A/1, 2/4/B/2, 4/1/C/3, 5/3/D/4, 7/7/E/5, 8/6/F/6}
+    {
+        \node[ptstate=\i] at (\x, \y) {};
+        \node[lblstate=\i, above right=1pt] at (\x, \y) {$\lab$};
+    }
+
+\end{tikzpicture}
+\end{minipage}
+\hspace*{0.1cm}
+\begin{minipage}{0.40\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.75,
+        level 1/.style={sibling distance=3.4cm, level distance=1.6cm},
+        level 2/.style={sibling distance=3cm, level distance=1.6cm},
+        level 3/.style={sibling distance=2.4cm, level distance=1.6cm}
+    ]
+  % Tree
+  \node[bnode] (n1) {\textcolor{blue}{A}\nodepart{two}{$\vertcirc$}}
+    child[edge from parent path={}] { node { } }
+    child[highlight=<2->] { node[bnode, highlight=<2->] (n2) {\textcolor{blue}{B}\nodepart{two}{$\horcirc$}}
+      child[highlight=<3->] { node[bnode, highlight=<3->] (n3) {\textcolor{blue}{C}\nodepart{two}{$\vertcirc$}}
+        child[edge from parent path={}] { node { } }
+        child[highlight=<4->] { node[bnode, highlight=<4->] (n4) {\textcolor{blue}{D}\nodepart{two}{$\horcirc$}} }
+      }
+      child[highlight=<5->] { node[bnode, highlight=<5->] (n5) {\textcolor{blue}{E}\nodepart{two}{$\vertcirc$}}
+        child[edge from parent path={}] { node { } }
+        child[highlight=<6->] { node[bnode, highlight=<6->] (n6) {\textcolor{blue}{F}\nodepart{two}{$\horcirc$}} }
+      }
+    };
+
+\end{tikzpicture}
+\end{minipage}
+
+
+\begin{itemize}
+    \item \only<1>{L'arbre est vide ($\text{root} = \text{NIL}$) : A $= (1, 2)$ devient la racine.}%
+    \only<2>{B $= (2, 4)$ : $2 > 1$ (A, axe $x$) $\Rightarrow$ droite. Emplacement vide $\Rightarrow$ B devient le fils droit de A.}%
+    \only<3>{C $= (4, 1)$ : $4 > 1$ (A, axe $x$) $\Rightarrow$ droite ; $1 \leq 4$ (B, axe $y$) $\Rightarrow$ gauche. C devient le fils gauche de B.}%
+    \only<4>{D $= (5, 3)$ : $5 > 1$ (A) $\Rightarrow$ droite ; $3 \leq 4$ (B) $\Rightarrow$ gauche ; $5 > 4$ (C, axe $x$) $\Rightarrow$ droite. D devient le fils droit de C.}%
+    \only<5>{E $= (7, 7)$ : $7 > 1$ (A, axe $x$) $\Rightarrow$ droite ; $7 > 4$ (B, axe $y$) $\Rightarrow$ droite. E devient le fils droit de B.}%
+    \only<6>{F $= (8, 6)$ : $8 > 1$ (A) $\Rightarrow$ droite ; $6 > 4$ (B) $\Rightarrow$ droite ; $8 > 7$ (E, axe $x$) $\Rightarrow$ droite. F devient le fils droit de E.}
+
+    \item \only<1>{A découpe tout l'espace selon l'axe $x$ (cutaxis $= 0$) : ligne verticale $x = 1$.}%
+    \only<2>{B découpe la région $x > 1$ selon l'axe $y$ : ligne horizontale $y = 4$.}%
+    \only<3>{C découpe la région $x > 1$, $y \leq 4$ selon l'axe $x$ : ligne verticale $x = 4$.}%
+    \only<4>{D découpe la région $x > 4$, $y \leq 4$ selon l'axe $y$ : ligne horizontale $y = 3$.}%
+    \only<5>{E découpe la région $x > 1$, $y > 4$ selon l'axe $x$ : ligne verticale $x = 7$.}%
+    \only<6>{F découpe la région $x > 7$, $y > 4$ selon l'axe $y$ : ligne horizontale $y = 6$.}
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}{L'ordre d'insertion compte}
+\begin{minipage}{0.52\textwidth}
+\begin{itemize}
+    \item Add ne réorganise jamais l'arbre : chaque nouveau point devient une feuille à l'emplacement vide où il arrive.
+    \item La forme de l'arbre dépend donc de l'ordre des appels. Avec l'ordre A, B, C, D, E, F, l'arbre est déséquilibré : A n'a pas de fils gauche et l'arbre a une hauteur de 3.
+    \item Avec les mêmes points insérés dans l'ordre D, A, E, C, B, F, on obtient l'arbre équilibré ci-contre, de hauteur 2.
+\end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}{0.44\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.75]
+  \node[bnode] (m1) {\textcolor{blue}{D}\nodepart{two}{$\vertcirc$}}
+    child { node[bnode] (m2) {\textcolor{blue}{A}\nodepart{two}{$\horcirc$}}
+      child { node[bnode] (m4) {\textcolor{blue}{C}\nodepart{two}{$\vertcirc$}} }
+      child { node[bnode] (m5) {\textcolor{blue}{B}\nodepart{two}{$\vertcirc$}} }
+    }
+    child { node[bnode] (m3) {\textcolor{blue}{E}\nodepart{two}{$\horcirc$}}
+      child { node[bnode] (m6) {\textcolor{blue}{F}\nodepart{two}{$\vertcirc$}} }
+      child[edge from parent path={}] { node { } }
+    };
+\end{tikzpicture}
+\end{minipage}
+\end{frame}
+
+
+
+
+\end{document}
