@@ -40,7 +40,7 @@
 
 Le but de cette série est de combiner les algorithmes spatiaux de cette semaine avec les algorithmes de graphes de la semaine passée. Vous relierez chaque point du plan à son plus proche voisin, vous identifierez les groupes de points reliés entre eux à l'aide du parcours en largeur (BFS), puis vous relierez ces groupes entre eux au moindre coût.\\
 
-Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lstinline{advanced}.
+Le code présenté dans les énoncés se trouve sur Moodle, dans le fichier \lstinline{advanced/reseau_laboratoire.py}. Toutes les questions se codent dans ce même fichier : chaque question réutilise les fonctions des questions précédentes, et les tests à la fin du fichier enchaînent les résultats d'une question à l'autre.
 
 
 \section{Cas pratique: Réseau dans un laboratoire de criminalistique numérique}
@@ -64,20 +64,22 @@ Un laboratoire de criminalistique numérique construit un réseau isolé (\texti
     Pour commencer, chaque poste est relié par un câble à son plus proche voisin.
 
     \begin{enumerate}
-        \item Écrivez une fonction \lstinline{plus_proche_voisin(nom, postes)} qui retourne le nom du poste le plus proche du poste \lstinline{nom}, sans compter le poste \lstinline{nom} lui-même. On suppose qu'il y a au moins deux postes ($n \geq 2$), sinon un poste n'a pas de voisin.
+        \item Écrivez une fonction \lstinline{cable_le_moins_cher(paires, postes)} qui reçoit une liste non vide de paires de noms de postes \lstinline{(u, v)} et qui retourne le tuple \lstinline{(u, v, w)} correspondant à la paire la plus proche, avec \lstinline{w} la distance entre \lstinline{u} et \lstinline{v}. Vous réutiliserez cette fonction à la question 3.
+        \item Écrivez une fonction \lstinline{plus_proche_voisin(nom, postes)} qui retourne le nom du poste le plus proche du poste \lstinline{nom}, sans compter le poste \lstinline{nom} lui-même. Construisez la liste des paires \lstinline{(nom, autre)} et appelez \lstinline{cable_le_moins_cher}. On suppose qu'il y a au moins deux postes ($n \geq 2$), sinon un poste n'a pas de voisin.
         \item Écrivez une fonction \lstinline{graphe_plus_proche_voisin(postes)} qui relie chaque poste à son plus proche voisin et qui retourne le graphe obtenu sous la forme d'une liste de contiguïté (adjacency list) : un dictionnaire qui associe le nom de chaque poste à la liste des noms de ses voisins. Comme un câble fonctionne dans les deux sens, si $u$ est relié à $v$, alors $v$ doit se trouver dans la liste de $u$ \textbf{et} $u$ dans la liste de $v$. Un même voisin ne doit pas apparaître deux fois dans une liste.
     \end{enumerate}
 
-    \lstinputlisting{code/advanced/plus_proche_voisin.py}
+    \lstinputlisting[firstline=1, firstnumber=1, lastline=17]{code/advanced/reseau_laboratoire.py}
+    \lstinputlisting[firstline=41, firstnumber=41, lastline=50]{code/advanced/reseau_laboratoire.py}
 
     \begin{conseil}
-        Inspirez-vous de votre fonction \lstinline{nearest_neighbor} de la série de base. Une boucle \lstinline{for nom in postes} parcourt les noms des postes, et \lstinline{postes[nom]} donne les coordonnées du poste \lstinline{nom}. Vous pouvez initialiser la meilleure distance avec \lstinline{math.inf}, une valeur plus grande que n'importe quel nombre.\\
+        Inspirez-vous de votre fonction \lstinline{nearest_neighbor} de la série de base. Dans \lstinline{cable_le_moins_cher}, une boucle \lstinline{for u, v in paires} parcourt les paires, et \lstinline{postes[u]} donne les coordonnées du poste \lstinline{u}. Vous pouvez initialiser la meilleure distance avec \lstinline{math.inf}, une valeur plus grande que n'importe quel nombre.\\
 
         Pour le graphe, créez d'abord une liste vide pour chaque poste. Attention : deux postes peuvent se choisir mutuellement (ici, $A$ choisit $B$ et $B$ choisit $A$). Vérifiez donc que le voisin n'est pas déjà dans la liste avant d'ajouter le câble.
     \end{conseil}
 
     \begin{solution}
-        \lstinputlisting{solutions/advanced/plus_proche_voisin.py}
+        \lstinputlisting[firstline=1, firstnumber=1, lastline=34]{solutions/advanced/reseau_laboratoire.py}
 
         Les plus proches voisins sont $A \rightarrow B$, $B \rightarrow A$, $C \rightarrow D$, $D \rightarrow C$, $E \rightarrow F$, $F \rightarrow E$ et $G \rightarrow E$. Comme $A$ et $B$ se choisissent mutuellement, de même que $C$ et $D$ et que $E$ et $F$, on ne pose que quatre câbles :
         \begin{center}
@@ -110,16 +112,17 @@ Un laboratoire de criminalistique numérique construit un réseau isolé (\texti
 
     Deux sommets ont la même racine si et seulement s'ils appartiennent à la même composante connexe. Chaque composante connexe forme donc un \textbf{ensemble disjoint} (disjoint set), comme dans l'algorithme de Kruskal, et sa racine joue le rôle du représentant renvoyé par \textsc{Find-Set} : $u$ et $v$ sont dans le même ensemble si et seulement si \lstinline{racine[u] == racine[v]}.
 
-    \lstinputlisting{code/advanced/composantes.py}
+    \lstinputlisting[firstline=19, firstnumber=19, lastline=30]{code/advanced/reseau_laboratoire.py}
+    \lstinputlisting[firstline=51, firstnumber=51, lastline=61]{code/advanced/reseau_laboratoire.py}
 
     \begin{conseil}
         Pour le BFS, reprenez les étapes de la série 12 : une \lstinline{queue} et une liste \lstinline{visited}, toutes deux initialisées avec le sommet de départ, et une liste \lstinline{order} initialisée avec une liste vide (le sommet de départ y est ajouté lorsqu'il est retiré de la \lstinline{queue}).\\
 
-        Pour \lstinline{trouver_racines}, commencez avec un dictionnaire vide et utilisez \lstinline{if sommet not in racine} pour savoir si un sommet a déjà une racine. Le nombre de composantes est le nombre de racines différentes : \lstinline{set(racine.values())} ne garde qu'un exemplaire de chaque racine.
+        Pour \lstinline{trouver_racines}, commencez avec un dictionnaire vide et utilisez \lstinline{if sommet not in racine} pour savoir si un sommet a déjà une racine. Le nombre de composantes est le nombre de racines : une racine est le seul sommet de sa composante qui est sa propre racine (\lstinline{racine[s] == s}).
     \end{conseil}
 
     \begin{solution}
-        \lstinputlisting{solutions/advanced/composantes.py}
+        \lstinputlisting[firstline=36, firstnumber=36, lastline=63]{solutions/advanced/reseau_laboratoire.py}
 
         Le BFS depuis $A$ atteint $A$ et $B$, qui reçoivent la racine $A$. Le sommet $B$ a déjà une racine, donc on ne lance pas de BFS depuis $B$. Le BFS depuis $C$ atteint $C$ et $D$, et celui depuis $E$ atteint $E$, $F$ et $G$. On obtient \textbf{trois} composantes connexes : $\{A, B\}$, $\{C, D\}$ et $\{E, F, G\}$. Comme \lstinline{racine['A']} $\neq$ \lstinline{racine['D']}, une image disque acquise en $A$ ne peut pas être envoyée à $D$.\\
 
@@ -136,27 +139,30 @@ Un laboratoire de criminalistique numérique construit un réseau isolé (\texti
     Il faut maintenant ajouter des câbles pour que tous les postes soient reliés, au moindre coût. Écrivez une fonction \lstinline{relier_composantes(postes, racine)} qui retourne la liste des câbles ajoutés, sous la forme de tuples \lstinline{(u, v, w)} avec \lstinline{w} le coût du câble. Utilisez l'approche par \textbf{force brute} suivante :
 
     \begin{enumerate}
-        \item Tant qu'il reste plus d'une composante, c'est-à-dire plus d'une racine différente :
+        \item Tant qu'il reste plus d'une composante (utilisez \lstinline{nombre_composantes} de la question 2) :
         \begin{enumerate}
-            \item Parcourez toutes les paires de postes \lstinline{(u, v)} dont les racines sont différentes, et retenez la paire la plus proche. C'est le câble le moins cher qui relie deux composantes différentes.
-            \item Ajoutez le câble \lstinline{(u, v, w)} à la liste des câbles.
+            \item Construisez la liste de toutes les paires de postes \lstinline{(u, v)} dont les racines sont différentes, et donnez-la à \lstinline{cable_le_moins_cher} de la question 1. Le câble \lstinline{(u, v, w)} obtenu est le câble le moins cher qui relie deux composantes différentes.
+            \item Ajoutez ce câble à la liste des câbles.
             \item Fusionnez les deux composantes : tous les postes qui ont la même racine que $v$ prennent la racine de $u$. Cette étape joue le rôle de \textsc{Union}.
         \end{enumerate}
-        \item Quand il ne reste qu'une racine, tous les postes sont reliés : retournez la liste des câbles.
+        \item Quand il ne reste qu'une composante, tous les postes sont reliés : retournez la liste des câbles.
     \end{enumerate}
 
-    Enfin, calculez le coût total du réseau : les câbles de la question 1 et ceux ajoutés par \lstinline{relier_composantes}.
+    Enfin, écrivez une fonction \lstinline{cout_total(graphe, cables, postes)} qui retourne le coût total du réseau : les câbles du graphe de la question 1 et ceux ajoutés par \lstinline{relier_composantes}.
 
-    \lstinputlisting{code/advanced/relier_composantes.py}
+    \lstinputlisting[firstline=32, firstnumber=32, lastline=39]{code/advanced/reseau_laboratoire.py}
+    \lstinputlisting[firstline=62, firstnumber=62, lastline=70]{code/advanced/reseau_laboratoire.py}
 
     \begin{conseil}
-        Utilisez deux boucles \lstinline{for} imbriquées sur \lstinline{postes} pour tester toutes les paires, et initialisez la meilleure distance avec \lstinline{math.inf}.\\
+        Utilisez deux boucles \lstinline{for} imbriquées sur \lstinline{postes} pour construire la liste des paires. Il n'est pas nécessaire de recoder la recherche du minimum : \lstinline{cable_le_moins_cher} s'en charge.\\
 
-        Attention lors de la fusion : stockez la racine de $v$ dans une variable \textbf{avant} de parcourir le dictionnaire. Si vous comparez avec \lstinline{racine[v]} pendant la boucle, cette valeur change dès que $v$ a été mis à jour, et les postes suivants de la composante ne sont plus fusionnés.
+        Attention lors de la fusion : stockez la racine de $v$ dans une variable \textbf{avant} de parcourir le dictionnaire. Si vous comparez avec \lstinline{racine[v]} pendant la boucle, cette valeur change dès que $v$ a été mis à jour, et les postes suivants de la composante ne sont plus fusionnés.\\
+
+        Pour \lstinline{cout_total}, attention : dans la liste de contiguïté, chaque câble apparaît deux fois (dans la liste de $u$ et dans celle de $v$).
     \end{conseil}
 
     \begin{solution}
-        \lstinputlisting{solutions/advanced/relier_composantes.py}
+        \lstinputlisting[firstline=65, firstnumber=65, lastline=92]{solutions/advanced/reseau_laboratoire.py}
     \end{solution}
     \begin{solution}
         \textbf{Déroulement sur l'exemple.}
@@ -180,7 +186,7 @@ Un laboratoire de criminalistique numérique construit un réseau isolé (\texti
 
         \textbf{Remarque :} ce réseau est un \textbf{arbre couvrant minimum}, et l'algorithme de Kruskal de la série 12 trouve le même coût total. En effet, comme toutes les distances sont différentes, le câble entre un poste et son plus proche voisin est le câble le moins cher qui touche ce poste : quand Kruskal l'examine, le poste n'est encore relié à rien, donc le câble est retenu. Ensuite, chaque câble ajouté par la force brute est le moins cher qui relie deux composantes différentes : c'est aussi celui que Kruskal retient.\\
 
-        \textbf{Complexité : $O(n^3)$.} Chaque passage dans la boucle \lstinline{while} teste les $n^2$ paires de postes. Chaque composante de la question 1 contient au moins deux postes, car chaque poste est relié à son plus proche voisin : il y a donc au plus $\frac{n}{2}$ composantes, et au plus $\frac{n}{2} - 1$ passages dans la boucle. Kruskal, en $O(n^2 \log n)$ sur le graphe complet, est plus rapide : la force brute est plus simple, mais plus lente.
+        \textbf{Complexité : $O(n^3)$.} Chaque passage dans la boucle \lstinline{while} teste les $n^2$ paires de postes (l'appel à \lstinline{nombre_composantes}, en $O(n)$, est négligeable). Chaque composante de la question 1 contient au moins deux postes, car chaque poste est relié à son plus proche voisin : il y a donc au plus $\frac{n}{2}$ composantes, et au plus $\frac{n}{2} - 1$ passages dans la boucle. Kruskal, en $O(n^2 \log n)$ sur le graphe complet, est plus rapide : la force brute est plus simple, mais plus lente.
     \end{solution}
 
 \end{Exercice}
