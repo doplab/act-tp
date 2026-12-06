@@ -177,7 +177,7 @@ Voir la démonstration des TP pour la visualisation de la construction d'un arbr
 
 \end{Exercice}
 
-\begin{Exercice}[10 minutes]\textbf{KD-Tree, un échauffement : Papier}\\
+\begin{Exercice}[10 minutes] [Papier] KD-Tree, un échauffement \\
 Vous trouverez ci-dessous une liste de 10 points nommés de A à J. En partant d'un KD-Tree vide, insérez-les un par un dans l'ordre alphabétique (A, B, C, \ldots, J) à l'aide de l'algorithme \texttt{AddKDTree} de la Question 4, puis dessinez la séparation de l'espace qui en résulte.
 
 \begin{conseil}
@@ -185,7 +185,10 @@ La première division se fait de façon verticale ($\text{cutaxis} = 0$, axe $x$
 \end{conseil}
 
 \begin{attention}
-On construit l'arbre en appelant \texttt{AddKDTree} de manière itérative, en partant d'un arbre vide : $\text{root} \leftarrow \text{AddKDTree}(\text{root}, A, k, 0)$, puis $\text{root} \leftarrow \text{AddKDTree}(\text{root}, B, k, 0)$, \ldots, jusqu'à $\text{root} \leftarrow \text{AddKDTree}(\text{root}, J, k, 0)$, avec $k = 2$ ici. La forme de l'arbre dépend de l'ordre d'insertion des points.
+On construit l'arbre en appelant \texttt{AddKDTree} de manière itérative, en partant d'un arbre vide : $\text{root} \leftarrow \text{AddKDTree}(\text{root}, A, k, 0)$, puis $\text{root} \leftarrow \text{AddKDTree}(\text{root}, B, k, 0)$, \ldots, jusqu'à $\text{root} \leftarrow \text{AddKDTree}(\text{root}, J, k, 0)$, avec $k = 2$ ici.\\
+
+La forme de l'arbre dépend de l'ordre d'insertion des points : une insertion dans un ordre défavorable peut produire un arbre très déséquilibré. Pour garantir l'équilibre, il faut construire l'arbre en choisissant, à chaque étape, le \textbf{point médian} selon l'axe considéré parmi les points appartenant au demi-espace considéré.
+
 \end{attention}
 
 \begin{tikzpicture}[scale=0.30]
@@ -339,14 +342,14 @@ Contrairement à une construction par médiane, l'arbre obtenu par insertions su
 \end{Exercice}
 
 
-\begin{Exercice}[15 minutes]\textbf{KD-Tree : Python}\\
+\begin{Exercice}[15 minutes] [Python] KD-Tree \\
 
 L'objectif de cet exercice est d'écrire une fonction permettant d'ajouter un nœud à un KD-Tree. Les nœuds sont sous la forme $[(x,y)$, enfant à gauche, enfant à droite$]$, $x$ et $y$ étant les coordonnées du nœud considéré. Chaque enfant peut être soit un nœud ou une feuille. Complétez le code contenu dans le fichier \lstinline{Question6.py}. \newline 
 
 Référez-vous au pseudo-code permettant d'ajouter un nœud à un KD-Tree de la question 4.
 
 \begin{attention}
-Afin de simplifier la question, vous ne devez pas créer une classe \texttt{KDNode} pour représenter les nœuds. Chaque nœud est représenté comme une liste. Donc, quand vous transformez le pseudocode, \texttt{node.point} sera \texttt{node[0]}, \texttt{node.left} sera \texttt{node[1]}, et \texttt{node.right} sera \texttt{node[2]}.
+Afin de simplifier la question, vous représentez les nœuds comme une liste au lieu d'une instance de la classe \texttt{KDNode} pour représenter les nœuds. Donc, quand vous transformez le pseudocode, \texttt{node.point} sera \texttt{node[0]}, \texttt{node.left} sera \texttt{node[1]}, et \texttt{node.right} sera \texttt{node[2]}.
 \end{attention}
 \begin{conseil}    
     Si votre réponse est correcte, votre programme devrait afficher : \lstinline{[(0, 10), [(-10, 0), None, None], None]}. Pour rappel, en Python, \lstinline{NIL} correspond à \lstinline{None}. Dans le pseudocode, \lstinline{KDNode} permet de créer un nouveau nœud. Vous pouvez vous inspirer de la structure de \lstinline{main} définie dans le fichier \lstinline{Question6.py}.
@@ -364,10 +367,10 @@ Si la coordonnée du point à ajouter est inférieure ou égale à celle du nœu
 \end{Exercice}
 
 \section{ Quad-Tree}
-\begin{Exercice}[10 minutes]\textbf{Une mise en train : Papier}\\
+\begin{Exercice}[10 minutes] [Papier] Une mise en train \\
 
 Encodez les images ci-dessous dans un Quad-Tree.\\
-
+\vspace*{-0.3cm}
 \begin{table}[h!]
 \centering
 \begin{tabular}{|c|c|}
@@ -400,7 +403,7 @@ Encodez les images ci-dessous dans un Quad-Tree.\\
     \end{center}
 \end{solution}
 \end{Exercice}
-\begin{Exercice}[5 minutes]\textbf{Une mission capitale : Papier \optionnel}\\
+\begin{Exercice}[5 minutes] [Papier] Une mission capitale \optionnel\\
 
 Récemment embauché par la CIA, vous êtes à la recherche d'un individu se cachant dans une des villes suivantes : Bleu, Orange, Noir, Gris, Vert et Jaune. Votre mission, si vous l'acceptez, est de créer un Quad-Tree qui vous permettra de géolocaliser le criminel de façon efficace. Vous trouverez ci-dessous une carte de villes. Créez le Quad-Tree et rétablissez la justice.\\
 
