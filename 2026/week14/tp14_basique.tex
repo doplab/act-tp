@@ -23,14 +23,14 @@ Le but de cette séance est de comprendre les algorithmes probabilistes. Ceux-ci
 
 \section{Monte-Carlo}
 \begin{Exercice}[10 minutes]\textbf{Un jeu de hasard : Python}\\
-    Supposez que vous lanciez une pièce de monnaie \textbf{n} fois et que vous vouliez calculer la probabilité d'avoir un certain nombre de piles. Vous devez programmer un algorithme probabiliste, permettant de calculer cette probabilité. Pour ce faire, vous devez compléter la fonction \texttt{proba(n,k,iter)} contenue dans le fichier \lstinline{piece.py} (dans le dossier \lstinline{code}). \newline 
-    
-    La fonction \texttt{flip(n)} permet de créer une liste contenant des 0 et des 1 aléatoirement avec une probabilité $\frac{1}{2}$. Considérez un chiffre 1 comme une réussite (pile) et 0 comme un échec (face).
+    Supposez que vous lanciez une pièce de monnaie équilibrée $l$ fois et que vous vouliez estimer la probabilité d'obtenir exactement $n$ piles. Pour ce faire, vous devez compléter la fonction \texttt{proba(n, l, iter)} contenue dans le fichier \lstinline{piece.py} (dans le dossier \lstinline{code}). Le paramètre \lstinline{iter} indique le nombre d'expériences à simuler. \newline
+
+    La fonction \texttt{piece(l)} permet de créer une liste contenant $l$ résultats de lancers indépendants. Chaque lancer donne 1 (pile) ou 0 (face) avec une probabilité $\frac{1}{2}$.
     \\
     \begin{conseil}
      \begin{enumerate}
-            \item Pour estimer empiriquement la probabilité d'un événement, comptez le nombre de fois que l'événement en question se produit en effectuant un nombre d'essais. Puis divisez le nombre d'occurrences de l'événement par le nombre total d'essais. Par exemple, si vous voulez estimer la probabilité d'obtenir un 2 avec un dé. Lancez le dé 1000 fois, comptez le nombre de fois que vous obtenez 2, et divisez le résultat par 1000.
-        \item La méthode \lstinline{random.randint(début, fin)} contenue dans la fonction \lstinline{piece} permet de choisir de façon aléatoire un nombre dans l'intervalle [début, fin].
+            \item Pour estimer empiriquement la probabilité d'un événement, comptez le nombre de fois que l'événement en question se produit en effectuant un nombre d'essais. Puis divisez le nombre d'occurrences de l'événement par le nombre total d'essais. Par exemple, pour estimer la probabilité d'obtenir un 2 avec un dé, lancez le dé 1000 fois, comptez le nombre de fois que vous obtenez 2 et divisez le résultat par 1000.
+        \item La fonction \lstinline{random.randint(début, fin)} utilisée dans \lstinline{piece} permet de choisir de façon aléatoire un entier dans l'intervalle [début, fin], bornes comprises.
     \end{enumerate}
     \end{conseil}
     \begin{solution}
@@ -43,10 +43,10 @@ Le but de cette séance est de comprendre les algorithmes probabilistes. Ceux-ci
     L'objectif de cet exercice est d'écrire un algorithme probabiliste permettant d'approximer le nombre $\pi$. Imaginez un plan sur lequel $0 \leq x \leq 1$ et $0 \leq y \leq 1$. Sur ce dernier, nous allons dessiner un quart de cercle centré en (0,0) et avec un rayon de 1. Par conséquent, un point dans cet espace se trouve à l'intérieur ou sur le cercle si $x^2 + y^2 \leq 1$. Vous trouverez ci-dessous une illustration de la situation :
 
     \begin{center}
-        \includegraphics[]{img/circle.PNG}
+        \includegraphics[]{img/circle.pdf}
     \end{center}
     
-    La première étape de cet exercice consiste à créer une fonction permettant de déterminer si un point est à l'intérieur (zone rouge) ou à l'extérieur du cercle. Puis, générez 10000 points dans cet espace (x et y devraient appartenir à l'intervalle [0,1]). Pour ce faire, vous pouvez utliser la fonction \textit{random.random()} après avoir importé le module \textbf{random}. Vous pouvez obtenir l'approximation de $\pi$ à partir de la formule suivante : $\pi \approx (\frac{\text{Nombre de points dans le quart de cercle}}{\text{Nombre total de points}})\cdot 4$. Votre réponse devrait être assez proche de la vraie valeur de $\pi$.\\
+    La première étape de cet exercice consiste à créer une fonction permettant de déterminer si un point est à l'intérieur (zone rouge) ou à l'extérieur du cercle. Puis, générez 10000 points dans cet espace (x et y devraient appartenir à l'intervalle [0,1]). Pour ce faire, vous pouvez utiliser la fonction \textit{random.random()} après avoir importé le module \textbf{random}. Vous pouvez obtenir l'approximation de $\pi$ à partir de la formule suivante : $\pi \approx (\frac{\text{Nombre de points dans le quart de cercle}}{\text{Nombre total de points}})\cdot 4$. Votre réponse devrait être assez proche de la vraie valeur de $\pi$.\\
     
     \begin{conseil}
         La fonction \lstinline{random.random()} génère aléatoirement un chiffre compris entre 0 et 1. Etant donné que vous devez simuler des points en 2 dimensions, vous devrez utiliser 2 fois cette fonction dans chaque itération.
@@ -68,7 +68,7 @@ Le but de cette séance est de comprendre les algorithmes probabilistes. Ceux-ci
     \begin{enumerate}
         \item \lstinline{is_a_prime_number(num)} qui vérifie que \lstinline{num} est un nombre premier ou pas. Un nombre premier est un entier naturel 
         qui admet exactement deux diviseurs distincts entiers et positifs. Ces deux diviseurs sont 1 et le nombre considéré, 
-        puisque tout nombre a pour diviseurs 1 et lui-même, les nombres premiers étant ceux qui n’en possèdent aucun autre.
+        puisque tout nombre a pour diviseurs 1 et lui-même, les nombres premiers étant ceux qui n'en possèdent aucun autre.
         
         \item \lstinline{fingerprinting(p, message)} qui implémente l'algorithme de fingerprinting suivant :
               \begin{enumerate}
