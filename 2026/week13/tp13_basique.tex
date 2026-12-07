@@ -7,7 +7,7 @@
 \usepackage{tabto}
 \usepackage[T1]{fontenc}
 \usepackage{algorithm}
-\usepackage{algpseudocode}
+\usepackage[noend]{algpseudocode}
 \newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 
 
@@ -138,39 +138,41 @@ Note: Pour que votre programme fonctionne, écrivez votre algorithme dans le mê
 \section{K-dimensional tree}
 
 \begin{Exercice}[5 minutes] Lecture du code — Ajout d'un point dans un KD-Tree\\
-Lisez le pseudo-code ci-dessous, puis répondez par écrit aux deux questions suivantes :
+Lisez le pseudo-code ci-dessous, où $k$ désigne le nombre de coordonnées de chaque point, puis répondez aux trois questions par écrit.
 \begin{enumerate}
     \item Que retourne l'algorithme lorsque $\text{node}$ vaut NIL ?
     \item Comment l'axe de découpe est-il choisi pour l'appel récursif suivant ?
+    \item L'arbre est-il nécessairement équilibré si on le construit en appelant \textsc{Add} pour chaque point ?
 \end{enumerate}
 
 \begin{algorithm}[H]
-        \caption{AddKDTree($\text{node}, \text{point}, k, \text{cutaxis}$)}
+    \caption{\textsc{Add}($\mathit{node}, \mathit{point}, \mathit{cutaxis}$)}
     \begin{algorithmic}[1]
-    \If{$\text{node} = \text{NIL}$}
-        \State $\text{new\_node} \leftarrow \text{KDNode}(\text{point})$    \State \textbf{return} $\text{new\_node}$
-    \EndIf
-    \If{$\text{point}[\text{cutaxis}] \leq \text{node}.\text{point}[\text{cutaxis}]$} \Comment{Insert into the left (lesser) subtree}
-        \State $\text{new\_cutaxis} \leftarrow (\text{cutaxis} + 1) \pmod k$
-        \State $\text{node}.\text{left} \leftarrow \text{AddKDTree}(\text{node}.\text{left}, \text{point}, k, \text{new\_cutaxis})$
-    \Else
-        \State $\text{new\_cutaxis} \leftarrow (\text{cutaxis} + 1) \pmod k$
-        \State $\text{node}.\text{right} \leftarrow \text{AddKDTree}(\text{node}.\text{right}, \text{point}, k, \text{new\_cutaxis})$
-    \EndIf
-    \State \textbf{return} $\text{node}$
+        \If{$\mathit{node} = \text{\textsc{Nil}}$}
+            \State $\mathit{node} \leftarrow \text{\textsc{Create-Node}}$
+            \State $\mathit{node.point} = \mathit{point}$
+            \State \Return $\mathit{node}$
+        \EndIf
+        \If{$\mathit{point}[\mathit{cutaxis}] \leq \mathit{node.point}[\mathit{cutaxis}]$}
+            \State $\mathit{node.left} = \text{\textsc{Add}}(\mathit{node.left}, \mathit{point}, (\mathit{cutaxis} + 1) \bmod k)$
+        \Else
+            \State $\mathit{node.right} = \text{\textsc{Add}}(\mathit{node.right}, \mathit{point}, (\mathit{cutaxis} + 1) \bmod k)$
+        \EndIf
+        \State \Return $\mathit{node}$
     \end{algorithmic}
 \end{algorithm}
 
 \begin{conseil}
 Cet algorithme ajoute récursivement un point de dimension $k$ dans un arbre KD (KD-Tree). Les points sont représentés comme des tuples de longueur $k$: l'axe $x$ correspond à l'indice 0, l'axe $y$ à l'indice 1, etc. À chaque nœud, on compare la coordonnée du point à insérer à celle du point du nœud selon l'axe de découpe courant (\texttt{cutaxis}): si elle est inférieure ou égale, on descend dans le sous-arbre gauche, sinon dans le sous-arbre droit.\\
 
-En descendant d'un niveau, l'axe de découpe passe à l'axe suivant (modulo le nombre de dimensions $k$), de sorte que tous les nœuds d'un même niveau divisent l'espace selon le même axe. Lorsqu'on atteint un emplacement vide (NIL), on y crée un nouveau nœud contenant le point. Pour construire un arbre à partir d'une liste de points, on part d'un arbre vide ($\text{root} = \text{NIL}$) et on appelle $\text{root} \leftarrow \text{AddKDTree}(\text{root}, p_i, k, 0)$ pour chaque point $p_i$, l'un après l'autre.
+En descendant d'un niveau, l'axe de découpe passe à l'axe suivant (modulo le nombre de dimensions $k$), de sorte que tous les nœuds d'un même niveau divisent l'espace selon le même axe. Lorsqu'on atteint un emplacement vide (\textsc{Nil}), \textsc{Create-Node} crée un nœud dont les deux enfants valent \textsc{Nil}, puis on affecte le point à ce nœud. Pour construire un arbre à partir d'une liste de points, on part d'un arbre vide ($\mathit{root} = \text{\textsc{Nil}}$) et on appelle $\mathit{root} \leftarrow \text{\textsc{Add}}(\mathit{root}, p_i, 0)$ pour chaque point $p_i$, l'un après l'autre.
 \end{conseil}
 
 \begin{solution}
 \begin{enumerate}
-    \item Lorsque $\text{node}$ vaut NIL, on a atteint un emplacement vide : l'algorithme crée un nouveau nœud contenant $\text{point}$ et le retourne. Ce nœud devient une feuille de l'arbre.
-    \item L'axe de découpe de l'appel suivant est $(\text{cutaxis} + 1) \bmod k$ : on passe à l'axe suivant et on revient à l'axe $0$ après le dernier axe.
+    \item Lorsque $\mathit{node}$ vaut \textsc{Nil}, \textsc{Create-Node} crée un nouveau nœud. L'algorithme affecte $\mathit{point}$ à $\mathit{node.point}$, puis retourne ce nœud, qui devient une feuille de l'arbre.
+    \item L'axe de découpe de l'appel suivant est $(\mathit{cutaxis} + 1) \bmod k$. On passe à l'axe suivant et on revient à l'axe $0$ après le dernier axe.
+    \item Non. La forme de l'arbre dépend de l'ordre d'insertion des points. Une insertion dans un ordre défavorable peut produire un arbre très déséquilibré. Pour garantir l'équilibre, il faut construire l'arbre en choisissant, à chaque étape, le \textbf{point médian} selon l'axe considéré parmi les points appartenant au demi-espace considéré.
 \end{enumerate}
 Voir la démonstration des TP pour la visualisation de la construction d'un arbre KD.
 \end{solution}
@@ -178,17 +180,14 @@ Voir la démonstration des TP pour la visualisation de la construction d'un arbr
 \end{Exercice}
 
 \begin{Exercice}[10 minutes] [Papier] KD-Tree, un échauffement \\
-Vous trouverez ci-dessous une liste de 10 points nommés de A à J. En partant d'un KD-Tree vide, insérez-les un par un dans l'ordre alphabétique (A, B, C, \ldots, J) à l'aide de l'algorithme \texttt{AddKDTree} de la Question 4, puis dessinez la séparation de l'espace qui en résulte.
+Vous trouverez ci-dessous une liste de 10 points nommés de A à J. En partant d'un KD-Tree vide, insérez-les un par un dans l'ordre alphabétique (A, B, C, \ldots, J) à l'aide de l'algorithme \textsc{Add} de la Question 4, puis dessinez la séparation de l'espace qui en résulte.
 
 \begin{conseil}
 La première division se fait de façon verticale ($\text{cutaxis} = 0$, axe $x$). Le premier point inséré (A) devient la racine, puis chaque nouveau point descend dans l'arbre jusqu'à un emplacement vide. Les nœuds se situant au même niveau divisent l'espace selon le même axe. Attention au cas d'égalité : un point dont la coordonnée est égale à celle du nœud selon l'axe de découpe va dans le sous-arbre gauche ($\leq$).
 \end{conseil}
 
 \begin{attention}
-On construit l'arbre en appelant \texttt{AddKDTree} de manière itérative, en partant d'un arbre vide : $\text{root} \leftarrow \text{AddKDTree}(\text{root}, A, k, 0)$, puis $\text{root} \leftarrow \text{AddKDTree}(\text{root}, B, k, 0)$, \ldots, jusqu'à $\text{root} \leftarrow \text{AddKDTree}(\text{root}, J, k, 0)$, avec $k = 2$ ici.\\
-
-La forme de l'arbre dépend de l'ordre d'insertion des points : une insertion dans un ordre défavorable peut produire un arbre très déséquilibré. Pour garantir l'équilibre, il faut construire l'arbre en choisissant, à chaque étape, le \textbf{point médian} selon l'axe considéré parmi les points appartenant au demi-espace considéré.
-
+On construit l'arbre en partant d'un arbre vide et en appelant \textsc{Add} pour chaque point. On effectue $\mathit{root} \leftarrow \text{\textsc{Add}}(\mathit{root}, A, 0)$, puis $\mathit{root} \leftarrow \text{\textsc{Add}}(\mathit{root}, B, 0)$, \ldots, jusqu'à $\mathit{root} \leftarrow \text{\textsc{Add}}(\mathit{root}, J, 0)$. Ici, $k = 2$.
 \end{attention}
 
 \begin{tikzpicture}[scale=0.30]
@@ -346,13 +345,13 @@ Contrairement à une construction par médiane, l'arbre obtenu par insertions su
 
 L'objectif de cet exercice est d'écrire une fonction permettant d'ajouter un nœud à un KD-Tree. Les nœuds sont sous la forme $[(x,y)$, enfant à gauche, enfant à droite$]$, $x$ et $y$ étant les coordonnées du nœud considéré. Chaque enfant peut être soit un nœud ou une feuille. Complétez le code contenu dans le fichier \lstinline{Question6.py}. \newline 
 
-Référez-vous au pseudo-code permettant d'ajouter un nœud à un KD-Tree de la question 4.
+Référez-vous au pseudo-code de l'algorithme \textsc{Add} de la Question 4. Ici, les points ont deux coordonnées, donc $k = 2$.
 
 \begin{attention}
-Afin de simplifier la question, vous représentez les nœuds comme une liste au lieu d'une instance de la classe \texttt{KDNode} pour représenter les nœuds. Donc, quand vous transformez le pseudocode, \texttt{node.point} sera \texttt{node[0]}, \texttt{node.left} sera \texttt{node[1]}, et \texttt{node.right} sera \texttt{node[2]}.
+En Python, les champs \texttt{node.point}, \texttt{node.left} et \texttt{node.right} du pseudo-code correspondent respectivement à \texttt{node[0]}, \texttt{node[1]} et \texttt{node[2]}.
 \end{attention}
 \begin{conseil}    
-    Si votre réponse est correcte, votre programme devrait afficher : \lstinline{[(0, 10), [(-10, 0), None, None], None]}. Pour rappel, en Python, \lstinline{NIL} correspond à \lstinline{None}. Dans le pseudocode, \lstinline{KDNode} permet de créer un nouveau nœud. Vous pouvez vous inspirer de la structure de \lstinline{main} définie dans le fichier \lstinline{Question6.py}.
+    Votre programme devrait afficher \lstinline{[(0, 10), [(-10, 0), None, None], None]}. Pour rappel, \textsc{Nil} correspond à \lstinline{None} en Python. Quand le pseudo-code crée un nœud avec \textsc{Create-Node} et lui affecte le point à insérer, vous pouvez initialiser directement la liste avec ce point et deux enfants \lstinline{None}.
 \end{conseil}
 
 \begin{solution}
