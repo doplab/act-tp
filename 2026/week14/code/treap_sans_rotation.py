@@ -3,10 +3,6 @@ class TreapNode:
         # TODO: enregistrer key, priority, left et right dans l'objet (self)
         pass
 
-    def __str__(self):
-        # TODO: retourner une chaîne de caractères qui décrit le noeud et ses deux sous-arbres
-        pass
-
 def create_treap_from_points(points):
     # TODO: cas de base, la liste est vide
 

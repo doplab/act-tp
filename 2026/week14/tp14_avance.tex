@@ -6,6 +6,9 @@
 \usepackage{subfigure}
 \usepackage[T1]{fontenc}
 \usepackage{tikz}
+\usepackage{pmboxdraw}
+
+\setlist[itemize]{label=\textbullet}
 
 \newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 
@@ -98,24 +101,21 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
         \item chacun de ces deux sous-arbres est lui-même un treap : on peut donc les construire de la même manière, de façon \textbf{récursive}.
     \end{itemize}
 
-    Chaque point est un tuple \lstinline{(clé, priorité)}. Complétez le fichier \lstinline{code/treap_sans_rotation.py} en suivant les étapes ci-dessous.
+    Chaque point est un tuple \lstinline{(clé, priorité)}. Complétez le fichier \lstinline{treap_sans_rotation.py} en suivant les étapes ci-dessous.
 
     \begin{enumerate}
         \item \textbf{La classe \lstinline{TreapNode}.}
         \begin{itemize}
             \item Écrivez un constructeur qui prend en paramètres une clé (\lstinline{key}), une priorité (\lstinline{priority}) et deux enfants optionnels, \lstinline{left} et \lstinline{right}, qui valent chacun \lstinline{None} par défaut.
-            \item La méthode spéciale \lstinline{__str__(self)} indique à Python comment transformer un objet en chaîne de caractères. Elle est appelée automatiquement lorsque l'on écrit \lstinline{print(noeud)} ou lorsque l'on place un objet entre accolades dans une f-string. Elle doit \textbf{retourner} (et non afficher) une chaîne de caractères.
-            \item Écrivez \lstinline{__str__} pour qu'elle retourne la f-string suivante :\\
-            \lstinline|f"({self.key}, {self.priority}) \n L:{self.left} - R:{self.right} \n"|\\
-            Comme \lstinline{self.left} et \lstinline{self.right} sont eux-mêmes des \lstinline{TreapNode}, Python appelle à nouveau leur méthode \lstinline{__str__} : tout le sous-arbre est affiché. Un enfant absent s'affiche simplement \lstinline{None}.
+            \item La méthode \lstinline{__str__} est fournie dans \lstinline{treap_affichage.py} et déjà importée dans \lstinline{TreapNode}. Utilisez \lstinline{print(noeud)} pour afficher le sous-arbre de ce nœud. Les branches \lstinline{L} et \lstinline{R} indiquent respectivement les enfants gauche et droit.
         \end{itemize}
 
         \item \textbf{La fonction récursive \lstinline{create_treap_from_points(points)}.}
         \begin{itemize}
             \item \textbf{Cas de base :} si la liste \lstinline{points} est vide, retournez \lstinline{None} (un arbre vide).
-            \item \textbf{Trier selon la priorité :} la fonction \lstinline{sorted(liste, key = f)} retourne une \textbf{nouvelle} liste contenant les éléments de \lstinline{liste} triés par ordre croissant de \lstinline{f(élément)}. La liste d'origine n'est pas modifiée. Ici, on veut trier selon la priorité, c'est-à-dire le deuxième élément de chaque tuple. On écrit donc :\\
-            \lstinline{sorted_points = sorted(points, key = lambda x : x[1])}\\
-            L'expression \lstinline{lambda x : x[1]} est une petite fonction sans nom qui reçoit un tuple \lstinline{x} et retourne \lstinline{x[1]}.
+            \item \textbf{Trier selon la priorité :} la fonction \lstinline{sorted(liste, key = f)} retourne une \textbf{nouvelle} liste contenant les éléments de \lstinline{liste} triés par ordre croissant de \lstinline{f(élément)}. La liste d'origine n'est pas modifiée. Ici, on veut trier selon la priorité, c'est-à-dire le deuxième élément de chaque tuple. On utilise 
+            \lstinline{sorted(points, key = lambda x : x[1])} pour obtenir une liste triée.\\
+            L'expression \lstinline{lambda x : x[1]} est une fonction qui reçoit un tuple \lstinline{x} et retourne \lstinline{x[1]} qui est le critère selon lequel on trie.
             \item \textbf{Extraire la racine :} après le tri, le point de priorité maximale est le \textbf{dernier} élément de \lstinline{sorted_points}. Récupérez sa clé et sa priorité dans deux variables \lstinline{key} et \lstinline{priority}, puis supprimez-le de la liste avec \lstinline{sorted_points.pop()} (\lstinline{pop()} sans argument supprime le dernier élément d'une liste).
             \item \textbf{Créer le nœud :} créez un objet \lstinline{tn = TreapNode(key, priority)}. Ses enfants valent \lstinline{None} pour l'instant.
             \item \textbf{Séparer les points restants :} construisez une liste \lstinline{points_left} contenant les points dont la clé (\lstinline{pt[0]}) est plus petite que \lstinline{key}, et une liste \lstinline{points_right} contenant ceux dont la clé est plus grande. Vous pouvez utiliser une boucle \lstinline{for} avec un \lstinline{if}.
@@ -141,15 +141,17 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
     \end{conseil}
 
     \begin{solution}
-        \textbf{Code :}
-        \lstinputlisting[language = python]{solutions/treap_sans_rotation.py}
+        \textbf{Constructeur et fonction de construction du treap}
+        \lstinputlisting[language = python, linerange={1-7,35-51}]{solutions/treap_sans_rotation.py}
 
-        \textbf{Affichage obtenu :}
-        \lstinputlisting{solutions/treap_sans_rotation_sortie.txt}
+        \textbf{Affichage obtenu:}
+        \lstinputlisting[language={}, numbers=none,
+            literate={└}{{\textSFii}}1 {├}{{\textSFviii}}1 {─}{{\textSFx}}1 {│}{{\textSFxi}}1
+        ]{solutions/treap_sans_rotation_sortie.txt}
 
-        \textbf{Treap obtenu :}
+        \textbf{Treap obtenu:}
         \begin{center}
-            \includegraphics[scale=0.7]{img/treap.pdf}
+            \includegraphics[scale=0.7]{img/treap_final.pdf}
         \end{center}
 
         On obtient \textbf{exactement le même treap} qu'avec les insertions et les rotations de la série de base. Ce n'est pas un hasard : lorsque les clés sont toutes différentes et les priorités aussi, il n'existe qu'un seul treap possible. La racine est forcément le point de priorité maximale, ce qui fixe aussi les points des sous-arbres gauche et droit, et le même raisonnement s'applique ensuite à chaque sous-arbre. Le treap ne dépend donc pas de l'ordre dans lequel on insère les points.

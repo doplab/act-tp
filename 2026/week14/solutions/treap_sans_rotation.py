@@ -6,7 +6,32 @@ class TreapNode:
         self.priority = priority
 
     def __str__(self):
-        return f"({self.key}, {self.priority}) \n L:{self.left} - R:{self.right} \n"
+        def display(node, prefix="", branch=""):
+            if node is None:
+                return ""
+
+            result = f"{prefix}{branch}({node.key}, {node.priority})\n"
+
+            children = []
+            if node.left is not None:
+                children.append(("L", node.left))
+            if node.right is not None:
+                children.append(("R", node.right))
+
+            for i, (side, child) in enumerate(children):
+                last = (i == len(children) - 1)
+                connector = "└── " if last else "├── "
+
+                result += display(
+                    child,
+                    prefix + ("    " if branch.startswith("└") else
+                            "│   " if branch.startswith("├") else ""),
+                    connector + side + ": "
+                )
+
+            return result
+
+        return display(self).rstrip()
 
 def create_treap_from_points(points):
     if len(points) == 0:
