@@ -1,0 +1,97 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{helvet}
+\usetikzlibrary{arrows.meta,backgrounds,calc}
+
+\definecolor{keyblue}{RGB}{0,0,102}
+\definecolor{priorityred}{RGB}{153,0,0}
+
+% Each panel gives the positions of the same set of key-priority pairs.
+\foreach \key/\priority in {1/66,2/1,4/94,5/26,8/20,9/4,10/30} {
+    \expandafter\xdef\csname treappriority\key\endcsname{\priority}
+}
+\newcommand{\treapnodes}[2]{%
+    \foreach \key/\x/\y in {#2} {
+        \node[vertex] (#1\key) at (\x,\y)
+            {\textcolor{keyblue}{\key}, \textcolor{priorityred}{\csname treappriority\key\endcsname}};
+    }%
+}
+
+% The angles follow the image coordinates, with positive angles clockwise.
+% Arguments: center, tail angle, head angle, direction (+1 or -1).
+\newcommand{\rotationarrow}[4]{%
+    \begin{scope}[shift={(#1)}]
+        \pgfmathsetmacro{\tipangle}{#3 + 90*(#4)}
+        \draw[fill=white]
+            (#2:27.5) arc[start angle=#2,end angle=#3,radius=27.5]
+            -- (#3:32.5) -- ($(#3:22.5)+(\tipangle:12)$) -- (#3:12.5)
+            -- (#3:17.5) arc[start angle=#3,end angle=#2,radius=17.5]
+            -- cycle;
+    \end{scope}%
+}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=.75bp, y=.75bp, yscale=-1, line width=.75bp,
+    vertex/.style={
+        circle, draw, fill=white, inner sep=0pt, outer sep=0pt,
+        minimum size=37.5bp, text height=7.5bp, text depth=0pt,
+        font=\sffamily\fontsize{11.25bp}{13.5bp}\selectfont
+    },
+    transition/.style={-{Stealth[length=6bp,width=6bp,inset=1.5bp]}}
+]
+    % Use the reference image's 652-by-661 coordinate grid.
+    \path[use as bounding box] (0,0) rectangle (652,661);
+
+    % Upper left: initial binary search tree.
+    \treapnodes{a}{
+        5/165.5/25.5, 2/75.5/94.5, 9/245.5/94.5,
+        1/25.5/174.5, 4/115.5/174.5, 8/195.5/174.5, 10/285.5/174.5
+    }
+    \node[anchor=base, inner sep=0pt, font=\sffamily\fontsize{9bp}{11bp}\selectfont]
+        at (145.5,225) {Arbre binaire de recherche initial};
+
+    % Upper right: first rotations below the root.
+    \treapnodes{b}{
+        5/555.5/25.5, 4/505.5/94.5, 10/605.5/94.5,
+        1/445.5/165.5, 9/565.5/165.5, 2/465.5/235.5, 8/525.5/235.5
+    }
+    \rotationarrow{508,146}{134}{-46}{-1}
+    \rotationarrow{615.5,150.5}{-70}{110}{1}
+    \rotationarrow{417.5,215.5}{-97}{-277}{-1}
+
+    % Lower right: key 4 becomes the root.
+    \treapnodes{c}{
+        4/515.5/385.5, 1/465.5/454.5, 5/565.5/454.5,
+        2/495.5/515.5, 10/615.5/515.5, 9/565.5/575.5, 8/515.5/635.5
+    }
+    \rotationarrow{453.5,404}{119}{299}{1}
+    \rotationarrow{578,395}{225}{405}{1}
+
+    % Lower left: treap after the final rotations.
+    \treapnodes{d}{
+        4/165.5/345.5, 1/115.5/414.5, 10/225.5/414.5,
+        2/135.5/475.5, 5/195.5/475.5, 8/235.5/535.5, 9/285.5/595.5
+    }
+    \rotationarrow{245,460.5}{120}{-60}{-1}
+    \rotationarrow{288,535}{225}{405}{1}
+
+    \begin{scope}[on background layer]
+        \draw (a5.south) -- (a2.north east) (a5.south) -- (a9.north west)
+              (a2.south) -- (a1.north) (a2.south) -- (a4.north)
+              (a9.south) -- (a8.north) (a9.south) -- (a10.north);
+        \draw (b5.259) -- (b4.north east) (b5.south) -- (b10.north west)
+              (b4.247) -- (b1.north east) (b10.south) -- (b9.north east)
+              (b1.south) -- (b2.north) (b9.south west) -- (b8.north);
+        \draw (c4.259) -- (c1.north east) (c4.south east) -- (c5.north)
+              (c1.south east) -- (c2.north) (c5.346) -- (c10.north)
+              (c10.south west) -- (c9.north) (c9.south west) -- (c8.north);
+        \draw (d4.south west) -- (d1.north) (d4.south east) -- (d10.north west)
+              (d1.south) -- (d2.115) (d10.south west) -- (d5.north)
+              (d5.south) -- (d8.north west) (d8.south east) -- (d9.north);
+    \end{scope}
+
+    \draw[transition] (320.5,110.5) -- (400,110.5);
+    \draw[transition] (504.75,280.5) -- (504.75,340.5);
+    \draw[transition] (380.5,450.5) -- (291,450.5);
+\end{tikzpicture}
+\end{document}
