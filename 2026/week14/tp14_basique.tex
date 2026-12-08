@@ -128,7 +128,7 @@ Pour vérifier si un nombre $n$ est premier, il faut  parcourir tous les nombres
 
     \begin{figure}[h]
         \centering
-        \includegraphics[width=.38\textwidth]{img/heap.png}
+        \includegraphics[width=.38\textwidth]{img/heap.pdf}
         \caption{Exemple de Max-heap}
         \label{fig:maxheap}
     \end{figure}
@@ -168,8 +168,10 @@ Pour vérifier si un nombre $n$ est premier, il faut  parcourir tous les nombres
             \item La propriété du heap à satisfaire est que la priorité de la racine soit toujours plus grande que celle de ses nœuds enfants.
             Les méthodes \lstinline{left_rotate} et \lstinline{right_rotate} permettent de réarranger les nœuds de façon à ce que la propriété du heap soit satisfaite. Vous pouvez vous référer à l'illustration ci-dessous pour avoir une idée de comment fonctionnent les rotations.
             \begin{center}
-                \includegraphics[width=\linewidth]{img/treap_heap_property.png}
+                \includegraphics[width=\linewidth]{img/treap_heap_property.pdf}
             \end{center}
+
+            Chaque élément garde sa \textbf{position horizontale}: l'ordre $T_1 < x < T_2 < y < T_3$ \textbf{ne change pas}. La propriété d'arbre binaire de recherche est donc conservée. Seules les profondeurs changent, et seul \textbf{$T_2$ change de parent}.
         
         \end{itemize}
         
