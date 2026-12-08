@@ -49,11 +49,11 @@ Le but de cette séance est de comprendre les algorithmes probabilistes. Ceux-ci
     La première étape de cet exercice consiste à créer une fonction permettant de déterminer si un point est à l'intérieur (zone rouge) ou à l'extérieur du cercle. Puis, générez 10000 points dans cet espace (x et y devraient appartenir à l'intervalle [0,1]). Pour ce faire, vous pouvez utiliser la fonction \textit{random.random()} après avoir importé le module \textbf{random}. Vous pouvez obtenir l'approximation de $\pi$ à partir de la formule suivante : $\pi \approx (\frac{\text{Nombre de points dans le quart de cercle}}{\text{Nombre total de points}})\cdot 4$. Votre réponse devrait être assez proche de la vraie valeur de $\pi$.\\
     
     \begin{conseil}
-        La fonction \lstinline{random.random()} génère aléatoirement un chiffre compris entre 0 et 1. Etant donné que vous devez simuler des points en 2 dimensions, vous devrez utiliser 2 fois cette fonction dans chaque itération.
+        La fonction \lstinline{random.random()} renvoie un nombre aléatoire compris entre 0 (inclus) et 1 (exclu). Etant donné que vous devez simuler des points en 2 dimensions, vous devrez utiliser 2 fois cette fonction dans chaque itération.
     \end{conseil}
     
     \begin{solution}
-        \lstinputlisting[language = python]{solutions/Pi.py}
+        \lstinputlisting[language = python]{solutions/pi.py}
     \end{solution}
     
 \end{Exercice}

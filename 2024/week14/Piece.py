@@ -10,5 +10,3 @@ def proba(n,l,iter):
     #CODEZ ICI
     
     return None
-
-

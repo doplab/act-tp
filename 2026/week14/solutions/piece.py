@@ -21,4 +21,4 @@ def proba(n, l, iter=10000):
 
 n = 5
 l = 10
-print("La probabilité d'avoir {} piles en {} lancers de pièce est approximativement égale à {}".format(n, l, proba(n, l,10000)))
+print(f"La probabilité d'avoir {n} piles en {l} lancers de pièce est approximativement égale à {proba(n, l, 10000)}")
