@@ -103,7 +103,7 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
     \begin{enumerate}
         \item \textbf{La classe \lstinline{TreapNode}.}
         \begin{itemize}
-            \item Dans le constructeur \lstinline{__init__(self, key, priority, left = None, right = None)}, enregistrez les quatre paramètres dans l'objet : \lstinline{self.key = key}, et de même pour \lstinline{priority}, \lstinline{left} et \lstinline{right}. Les paramètres \lstinline{left} et \lstinline{right} valent \lstinline{None} par défaut : un nœud que l'on vient de créer n'a pas encore d'enfants.
+            \item Écrivez un constructeur qui prend en paramètres une clé (\lstinline{key}), une priorité (\lstinline{priority}) et deux enfants optionnels, \lstinline{left} et \lstinline{right}, qui valent chacun \lstinline{None} par défaut.
             \item La méthode spéciale \lstinline{__str__(self)} indique à Python comment transformer un objet en chaîne de caractères. Elle est appelée automatiquement lorsque l'on écrit \lstinline{print(noeud)} ou lorsque l'on place un objet entre accolades dans une f-string. Elle doit \textbf{retourner} (et non afficher) une chaîne de caractères.
             \item Écrivez \lstinline{__str__} pour qu'elle retourne la f-string suivante :\\
             \lstinline|f"({self.key}, {self.priority}) \n L:{self.left} - R:{self.right} \n"|\\
