@@ -10,6 +10,10 @@
 
 \setlist[itemize]{label=\textbullet}
 
+\lstdefinestyle{treapbranches}{
+    literate={é}{{\'e}}1 {└}{{\textSFii}}1 {├}{{\textSFviii}}1 {─}{{\textSFx}}1 {│}{{\textSFxi}}1
+}
+
 \newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
 
 \definecolor{DarkBlueContour}{RGB}{0, 0, 150}
@@ -107,7 +111,7 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
         \item \textbf{La classe \lstinline{TreapNode}.}
         \begin{itemize}
             \item Écrivez un constructeur qui prend en paramètres une clé (\lstinline{key}), une priorité (\lstinline{priority}) et deux enfants optionnels, \lstinline{left} et \lstinline{right}, qui valent chacun \lstinline{None} par défaut.
-            \item La méthode \lstinline{__str__} est fournie dans \lstinline{treap_affichage.py} et déjà importée dans \lstinline{TreapNode}. Utilisez \lstinline{print(noeud)} pour afficher le sous-arbre de ce nœud. Les branches \lstinline{L} et \lstinline{R} indiquent respectivement les enfants gauche et droit.
+            \item La classe \lstinline{TreapNode} contient déjà la méthode \lstinline{__str__}. Utilisez \lstinline{print(noeud)} pour afficher le sous-arbre de ce nœud. Les branches \lstinline{L} et \lstinline{R} indiquent respectivement les enfants gauche et droit.
         \end{itemize}
 
         \item \textbf{La fonction récursive \lstinline{create_treap_from_points(points)}.}
@@ -128,12 +132,10 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
         Dessinez le treap obtenu et comparez-le avec celui de la correction de la série de base. Que remarquez-vous ?
     \end{enumerate}
 
-    \lstinputlisting[language = python]{code/treap_sans_rotation.py}
+    \lstinputlisting[language = python, style=treapbranches]{code/treap_sans_rotation.py}
 
     \begin{conseil}
         \begin{itemize}
-            \item Voici un petit exemple de \lstinline{sorted} :\\
-            \lstinline{sorted([(3, 'c'), (1, 'a'), (2, 'b')], key = lambda x : x[0])} retourne \lstinline{[(1, 'a'), (2, 'b'), (3, 'c')]}.
             \item Le dernier élément d'une liste \lstinline{l} est \lstinline{l[len(l) - 1]} (ou plus simplement \lstinline{l[-1]}). On peut déballer un tuple dans deux variables : \lstinline{key, priority = (4, 94)}.
             \item Si vous préférez, vous pouvez construire \lstinline{points_left} et \lstinline{points_right} en une ligne chacune avec une compréhension de liste : \lstinline{[pt for pt in sorted_points if pt[0] < key]}.
             \item Sur l'exemple, le premier appel choisit $(4, 94)$ comme racine. Les points restants de clé plus petite sont $(1, 66)$ et $(2, 1)$ ; ceux de clé plus grande sont $(5, 26)$, $(8, 20)$, $(9, 4)$ et $(10, 30)$.
@@ -145,9 +147,7 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
         \lstinputlisting[language = python, linerange={1-7,35-51}]{solutions/treap_sans_rotation.py}
 
         \textbf{Affichage obtenu:}
-        \lstinputlisting[language={}, numbers=none,
-            literate={└}{{\textSFii}}1 {├}{{\textSFviii}}1 {─}{{\textSFx}}1 {│}{{\textSFxi}}1
-        ]{solutions/treap_sans_rotation_sortie.txt}
+        \lstinputlisting[language={}, style=treapbranches, numbers=none]{solutions/treap_sans_rotation_sortie.txt}
 
         \textbf{Treap obtenu:}
         \begin{center}
