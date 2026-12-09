@@ -116,14 +116,14 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
 
         \item \textbf{La fonction récursive \lstinline{create_treap_from_points(points)}.}
         \begin{itemize}
-            \item \textbf{Cas de base :} si la liste \lstinline{points} est vide, retournez \lstinline{None} (un arbre vide).
-            \item \textbf{Trier selon la priorité :} la fonction \lstinline{sorted(liste, key = f)} retourne une \textbf{nouvelle} liste contenant les éléments de \lstinline{liste} triés par ordre croissant de \lstinline{f(élément)}. La liste d'origine n'est pas modifiée. Ici, on veut trier selon la priorité, c'est-à-dire le deuxième élément de chaque tuple. On utilise 
+            \item \textbf{Cas de base:} si la liste \lstinline{points} est vide, retournez \lstinline{None} (un arbre vide).
+            \item \textbf{Trier selon la priorité:} la fonction \lstinline{sorted(liste, key = f)} retourne une \textbf{nouvelle} liste contenant les éléments de \lstinline{liste} triés par ordre croissant de \lstinline{f(élément)}. La liste d'origine n'est pas modifiée. Ici, on veut trier selon la priorité, c'est-à-dire le deuxième élément de chaque tuple. On utilise 
             \lstinline{sorted(points, key = lambda x : x[1])} pour obtenir une liste triée.\\
             L'expression \lstinline{lambda x : x[1]} est une fonction qui reçoit un tuple \lstinline{x} et retourne \lstinline{x[1]} qui est le critère selon lequel on trie.
-            \item \textbf{Extraire la racine :} après le tri, le point de priorité maximale est le \textbf{dernier} élément de \lstinline{sorted_points}. Récupérez sa clé et sa priorité dans deux variables \lstinline{key} et \lstinline{priority}, puis supprimez-le de la liste avec \lstinline{sorted_points.pop()} (\lstinline{pop()} sans argument supprime le dernier élément d'une liste).
-            \item \textbf{Créer le nœud :} créez un objet \lstinline{tn = TreapNode(key, priority)}. Ses enfants valent \lstinline{None} pour l'instant.
-            \item \textbf{Séparer les points restants :} construisez une liste \lstinline{points_left} contenant les points dont la clé (\lstinline{pt[0]}) est plus petite que \lstinline{key}, et une liste \lstinline{points_right} contenant ceux dont la clé est plus grande. Vous pouvez utiliser une boucle \lstinline{for} avec un \lstinline{if}.
-            \item \textbf{Appels récursifs :} assignez à \lstinline{tn.left} le treap construit à partir de \lstinline{points_left}, et à \lstinline{tn.right} celui construit à partir de \lstinline{points_right}, en appelant \lstinline{create_treap_from_points}.
+            \item \textbf{Extraire la racine:} après le tri, le point de priorité maximale est le \textbf{dernier} élément de \lstinline{sorted_points}. Récupérez sa clé et sa priorité dans deux variables \lstinline{key} et \lstinline{priority}, puis supprimez-le de la liste avec \lstinline{sorted_points.pop()} (\lstinline{pop()} sans argument supprime le dernier élément d'une liste).
+            \item \textbf{Créer le nœud:} créez un objet de type \lstinline{TreapNode} dont la clé est \lstinline{key} et la priorité est \lstinline{priority}. Ses enfants valent \lstinline{None} pour l'instant.
+            \item \textbf{Séparer les points restants:} construisez une liste \lstinline{points_left} contenant les points dont la clé (\lstinline{pt[0]}) est plus petite que \lstinline{key}, et une liste \lstinline{points_right} contenant ceux dont la clé est plus grande. 
+            \item \textbf{Appels récursifs:} assignez à \lstinline{tn.left} le treap construit à partir de \lstinline{points_left}, et à \lstinline{tn.right} celui construit à partir de \lstinline{points_right}, en appelant \lstinline{create_treap_from_points}.
             \item Retournez \lstinline{tn}.
         \end{itemize}
 
@@ -132,7 +132,7 @@ Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lst
         Dessinez le treap obtenu et comparez-le avec celui de la correction de la série de base. Que remarquez-vous ?
     \end{enumerate}
 
-    \lstinputlisting[language = python, style=treapbranches]{code/treap_sans_rotation.py}
+    \lstinputlisting[language = python, linerange={1-3,31-}, consecutivenumbers=false]{code/treap_sans_rotation.py}
 
     \begin{conseil}
         \begin{itemize}
