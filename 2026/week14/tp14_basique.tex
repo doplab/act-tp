@@ -100,9 +100,6 @@ Pour vérifier si un nombre $n$ est premier, il faut  parcourir tous les nombres
     Les algorithmes de Monte Carlo sont des algorithmes probabilistes dont la sortie peut être incorrecte avec une certaine probabilité, qui est généralement faible. En revanche, un algorithme de Las Vegas est un algorithme probabiliste qui trouve toujours le bon résultat lorsqu'il existe. Son inconvénient est que sa complexité temporelle ne peut être garantie à l'avance car elle dépend des données passées en paramètres.\\ \\
     L'objectif de cet exercice est d'écrire un algorithme probabiliste permettant de générer les coordonnées d'un point appartenant au quart de disque unitaire de la Question 2. Pour cela, vous pouvez générer des points jusqu'à ce que vous trouviez un point qui soit contenu dans le quart de disque.
     
-    \begin{conseil}
-       Vous pouvez vous inspirer de l'exercice 2 \textit{(Approximation de $\pi$ )}.
-    \end{conseil}
     \begin{solution}
      \lstinputlisting[language = python]{solutions/las_vegas.py}
     \end{solution}
