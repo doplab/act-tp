@@ -3,11 +3,13 @@ import base64
 # num est un nombre entier
 def is_a_prime_number(num):
     # Partie à compléter
+    pass
 
 
 # p est un nombre premier et message est une chaine de caractères
 def fingerprinting(p, message):
     # Partie à compléter
+    pass
     
 
 # password est une chaine de caractères et your_details est un tuple avec le 

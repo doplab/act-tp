@@ -75,9 +75,7 @@ class Treap(object):
         return str(self.root)
 
 if __name__ == '__main__':
-    root = None
     treap = Treap()
-
     liste = [5, 2, 1, 4, 9, 8, 10]
     
     # TODO: Créer une liste vide nommée nodes
@@ -91,6 +89,6 @@ if __name__ == '__main__':
     # Construction du Treap
     for j in nodes:
 		# TODO: ajouter des arguments à la fonction insert. 
-        treap.insert(..., ..., root)
+        treap.insert(..., ...)
 
     print(f"Treap: {treap}")
