@@ -1,0 +1,6 @@
+Nombre d'arêtes : 499500
+Poids moyen exact : 50.49695495495496
+k = 10 : estimation = 52.1
+k = 100 : estimation = 45.32
+k = 1000 : estimation = 49.06
+k = 10000 : estimation = 50.6566

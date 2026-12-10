@@ -1,0 +1,22 @@
+\documentclass[tikz,border=0pt]{standalone}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=.75bp, y=-.75bp, line width=.75bp,
+    vertex/.style={
+        circle, draw, fill=white,
+        minimum size=37.5bp, inner sep=0pt, outer sep=0pt
+    }
+]
+    % Match the reference canvas and its top-left origin.
+    \path[use as bounding box] (0,0) rectangle (405,353);
+
+    \foreach \index/\x/\y in {
+        1/36.5/116.5, 2/102.5/139.5, 3/169.5/164.5,
+        4/235.5/188.5, 5/302.5/213.5, 6/368.5/236.5
+    } {
+        \node[vertex] (v\index) at (\x,\y) {};
+    }
+    \draw (v1) -- (v2) -- (v3) -- (v4) -- (v5) -- (v6);
+\end{tikzpicture}
+\end{document}
