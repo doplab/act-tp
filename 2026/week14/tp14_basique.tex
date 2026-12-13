@@ -85,7 +85,8 @@ Le but de cette séance est de comprendre les algorithmes probabilistes. Ceux-ci
 
 \begin{conseil}
 Le code ci-dessus se trouve sur Moodle, dans le dossier \lstinline{code/fingerprinting.py}.\\
-Pour vérifier si un nombre $n$ est premier, il faut  parcourir tous les nombres à partir de $2$~à~$\left\lfloor \sqrt{n} \right\rfloor + 1$ et vérifier si chaque nombre divise $n$. Si un nombre qui divise $n$ est trouvé, il faut retourner \lstinline{False}. Si aucun diviseur est trouvé alors cela signifie que $n$ est premier et il faut retourner \lstinline{True}.
+Si $n \leq 1$, retournez directement \lstinline{False}.
+Sinon, testez si un entier de $2$ à $\left\lfloor \sqrt{n} \right\rfloor$ inclus divise $n$. Si vous trouvez un diviseur, retournez \lstinline{False}. Si vous n'en trouvez aucun, retournez \lstinline{True}.
 \end{conseil}
 
     \begin{solution}
