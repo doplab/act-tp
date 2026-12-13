@@ -1,0 +1,30 @@
+\documentclass[tikz,border=1bp]{standalone}
+\usepackage{helvet}
+
+\definecolor{keyblue}{RGB}{0,0,102}
+\definecolor{priorityred}{RGB}{153,0,0}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=.75bp, y=.75bp, yscale=-1, line width=.75bp,
+    vertex/.style={
+        circle, draw, fill=white, inner sep=0pt, outer sep=0pt,
+        minimum size=37.5bp, text height=7.5bp, text depth=0pt,
+        font=\sffamily\fontsize{11.25bp}{13.5bp}\selectfont
+    }
+]
+    % Final panel of treap.tex, with the root at the origin.
+    \foreach \key/\priority/\x/\y in {
+        4/94/0/0,
+        1/66/-50/69, 10/30/60/69,
+        2/1/-30/130, 5/26/30/130,
+        8/20/70/190, 9/4/120/250
+    } {
+        \node[vertex] (n\key) at (\x,\y)
+            {\textcolor{keyblue}{\key}, \textcolor{priorityred}{\priority}};
+    }
+    \draw (n4.south west) -- (n1.north) (n4.south east) -- (n10.north west)
+          (n1.south) -- (n2.115) (n10.south west) -- (n5.north)
+          (n5.south) -- (n8.north west) (n8.south east) -- (n9.north);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,161 @@
+\input{../header}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tabto}
+\usepackage{subfigure}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{pmboxdraw}
+
+\setlist[itemize]{label=\textbullet}
+
+\lstdefinestyle{treapbranches}{
+    literate={é}{{\'e}}1 {└}{{\textSFii}}1 {├}{{\textSFviii}}1 {─}{{\textSFx}}1 {│}{{\textSFxi}}1
+}
+
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\definecolor{DarkBlueContour}{RGB}{0, 0, 150}
+\definecolor{LightBlueFill}{RGB}{173, 216, 230}
+\tikzset{
+    point/.style={circle, draw=DarkBlueContour, fill=LightBlueFill, minimum size=14pt, inner sep=0pt, font=\scriptsize},
+    edge/.style={thick, black!70},
+    poids/.style={font=\scriptsize, fill=white, inner sep=1pt}
+}
+
+\begin{document}
+
+% Change the following values to true to show the solutions or/and the hints
+\ShowSolutiontrue
+\ShowConseiltrue
+\ShowWarningtrue
+\ShowNotefalse
+\ShowDessintrue
+\titre
+\cours{Algorithmes probabilistes - Exercices avancés}
+
+Le but de cette série est d'appliquer les algorithmes probabilistes à des structures vues plus tôt dans le semestre. Vous estimerez le poids moyen des arêtes d'un graphe pondéré avec la méthode de Monte-Carlo, puis vous construirez un treap d'une autre manière qu'avec des rotations.\\
+
+Le code présenté dans les énoncés se trouve sur Moodle, dans le dossier \lstinline{code}.
+
+\section{Monte-Carlo}
+\begin{Exercice}[15 minutes]\textbf{Poids moyen des arêtes d'un graphe pondéré : Python}\\
+    Un graphe pondéré peut être représenté par la liste de ses arêtes, sous la forme de tuples \lstinline{(i, j, w)} où l'arête relie les sommets \lstinline{i} et \lstinline{j} et a un poids \lstinline{w}. On cherche le poids moyen des arêtes, c'est-à-dire la somme des poids divisée par le nombre d'arêtes.
+
+    \begin{Example}{\faTerminal \quad Exemple}
+        \begin{minipage}{0.35\linewidth}
+            \centering
+            \begin{tikzpicture}[scale=0.9]
+                \node[point] (S0) at (0,2) {$0$};
+                \node[point] (S1) at (2,2) {$1$};
+                \node[point] (S2) at (0,0) {$2$};
+                \node[point] (S3) at (2,0) {$3$};
+                \draw[edge] (S0) -- node[poids] {4} (S1);
+                \draw[edge] (S0) -- node[poids] {1} (S2);
+                \draw[edge] (S1) -- node[poids] {7} (S2);
+                \draw[edge] (S2) -- node[poids] {2} (S3);
+            \end{tikzpicture}
+        \end{minipage}
+        \begin{minipage}{0.6\linewidth}
+            Pour \lstinline{aretes = [(0, 1, 4), (0, 2, 1), (1, 2, 7), (2, 3, 2)]}\\[0.2cm]
+            Poids moyen : $\frac{4 + 1 + 7 + 2}{4} = 3{,}5$
+        \end{minipage}
+    \end{Example}
+
+    Lorsque le graphe contient des millions (voire des milliards) d'arêtes, parcourir toutes les arêtes coûte cher. L'idée de Monte-Carlo est de tirer seulement $k$ arêtes au hasard et de calculer la moyenne de leurs poids afin d'estimer le poids moyen.\\
+
+    Dans le fichier \lstinline{poids_moyen.py}, dans le dossier \texttt{code} sur Moodle, la fonction \lstinline{generer_graphe(n)} vous est fournie. Elle construit le graphe complet à \lstinline{n} sommets, dont chaque arête a un poids entier aléatoire entre 1 et 100.
+
+    \begin{enumerate}
+        \item Complétez la fonction \lstinline{poids_moyen_exact(aretes)} qui retourne le poids moyen exact des arêtes de la liste \lstinline{aretes}.
+        \item Complétez la fonction \lstinline{poids_moyen_monte_carlo(aretes, k)} qui tire $k$ arêtes au hasard (une même arête peut être tirée plusieurs fois) et retourne la moyenne de leurs poids.
+        \item Exécutez le programme pour un graphe de 1000 sommets et $k \in \{10, 100, 1000, 10000\}$. Que constatez-vous lorsque $k$ augmente ?
+        \item Soit $m$ le nombre d'arêtes du graphe. Quelle est la complexité de chacune des deux fonctions ? Dans quel cas l'estimation de Monte-Carlo est-elle intéressante ?
+    \end{enumerate}
+
+    \lstinputlisting[language = python]{code/poids_moyen.py}
+
+    \begin{conseil}
+        \begin{itemize}
+            \item Pour parcourir les arêtes, vous pouvez « déballer » chaque tuple directement dans la boucle : \lstinline{for (i, j, w) in aretes:}.
+            \item Pour tirer une arête au hasard, choisissez un indice au hasard avec \lstinline{random.randint(0, len(aretes) - 1)} (bornes comprises), puis lisez l'arête qui se trouve à cet indice.
+            \item Attention à la division: dans \lstinline{poids_moyen_monte_carlo}, on divise par $k$, et non par le nombre total d'arêtes.
+        \end{itemize}
+    \end{conseil}
+
+    \begin{solution}
+        \lstinputlisting[language = python, firstline=13, lastline=25, firstnumber=13]{solutions/poids_moyen.py}
+
+        \textbf{Exemple d'exécution} (les valeurs changent à chaque exécution) :
+        \lstinputlisting{solutions/poids_moyen_sortie.txt}
+
+        \textbf{Observation:} plus $k$ est grand, plus l'estimation est proche de la valeur exacte (environ $50{,}5$, la moyenne des entiers de 1 à 100). Avec $k = 10$, l'estimation varie beaucoup d'une exécution à l'autre ; avec $k = 10000$, elle est presque toujours à moins de 1 de la valeur exacte. Il s'agit bien d'un algorithme de Monte-Carlo : le résultat est rapide mais seulement approximatif.\\
+
+        \textbf{Complexité :} \lstinline{poids_moyen_exact} parcourt toutes les arêtes, en $O(m)$. \lstinline{poids_moyen_monte_carlo} effectue $k$ tirages, chacun en $O(1)$, soit $O(k)$, quelle que soit la taille du graphe. Ici $m = \frac{1000 \cdot 999}{2} = 499\,500$ : avec $k = 10\,000$, on lit environ 50 fois moins d'arêtes pour une estimation déjà très bonne. L'estimation est donc intéressante lorsque $m$ est très grand par rapport au $k$ nécessaire pour obtenir la précision voulue.
+    \end{solution}
+\end{Exercice}
+
+\section{Treap}
+\begin{Exercice}[20 minutes]\textbf{Construire un treap sans rotations : Python}\\
+    Dans la série de base, vous avez construit un treap en insérant les nœuds un par un, puis en effectuant des rotations pour rétablir la propriété du max-heap. Lorsque l'on connaît tous les points à l'avance, on peut construire le treap directement, sans aucune rotation, en remarquant que :
+    \begin{itemize}
+        \item la \textbf{racine} du treap est forcément le point qui a la \textbf{priorité maximale} (propriété du max-heap) ;
+        \item tous les points dont la clé est \textbf{plus petite} que celle de la racine se trouvent dans le \textbf{sous-arbre gauche}, et tous ceux dont la clé est \textbf{plus grande} dans le \textbf{sous-arbre droit} (propriété de l'arbre binaire de recherche) ;
+        \item chacun de ces deux sous-arbres est lui-même un treap : on peut donc les construire de la même manière, de façon \textbf{récursive}.
+    \end{itemize}
+
+    Chaque point est un tuple \lstinline{(clé, priorité)}. Complétez le fichier \lstinline{treap_sans_rotation.py} en suivant les étapes ci-dessous.
+
+    \begin{enumerate}
+        \item \textbf{La classe \lstinline{TreapNode}.}
+        \begin{itemize}
+            \item Écrivez un constructeur qui prend en paramètres une clé (\lstinline{key}), une priorité (\lstinline{priority}) et deux enfants optionnels, \lstinline{left} et \lstinline{right}, qui valent chacun \lstinline{None} par défaut.
+            \item La classe \lstinline{TreapNode} contient déjà la méthode \lstinline{__str__}. Utilisez \lstinline{print(noeud)} pour afficher le sous-arbre de ce nœud. Les branches \lstinline{L} et \lstinline{R} indiquent respectivement les enfants gauche et droit.
+        \end{itemize}
+
+        \item \textbf{La fonction récursive \lstinline{create_treap_from_points(points)}.}
+        \begin{itemize}
+            \item \textbf{Cas de base:} si la liste \lstinline{points} est vide, retournez \lstinline{None} (un arbre vide).
+            \item \textbf{Trier selon la priorité:} la fonction \lstinline{sorted(liste, key = f)} retourne une \textbf{nouvelle} liste contenant les éléments de \lstinline{liste} triés par ordre croissant de \lstinline{f(élément)}. La liste d'origine n'est pas modifiée. Ici, on veut trier selon la priorité, c'est-à-dire le deuxième élément de chaque tuple. On utilise 
+            \lstinline{sorted(points, key = lambda x : x[1])} pour obtenir une liste triée.\\
+            L'expression \lstinline{lambda x : x[1]} est une fonction qui reçoit un tuple \lstinline{x} et retourne \lstinline{x[1]} qui est le critère selon lequel on trie.
+            \item \textbf{Extraire la racine:} après le tri, le point de priorité maximale est le \textbf{dernier} élément de \lstinline{sorted_points}. Récupérez sa clé et sa priorité dans deux variables \lstinline{key} et \lstinline{priority}, puis supprimez-le de la liste avec \lstinline{sorted_points.pop()} (\lstinline{pop()} sans argument supprime le dernier élément d'une liste).
+            \item \textbf{Créer le nœud:} créez un objet de type \lstinline{TreapNode} dont la clé est \lstinline{key} et la priorité est \lstinline{priority}. Ses enfants valent \lstinline{None} pour l'instant.
+            \item \textbf{Séparer les points restants:} construisez une liste \lstinline{points_left} contenant les points dont la clé (\lstinline{pt[0]}) est plus petite que \lstinline{key}, et une liste \lstinline{points_right} contenant ceux dont la clé est plus grande. 
+            \item \textbf{Appels récursifs:} assignez à \lstinline{tn.left} le treap construit à partir de \lstinline{points_left}, et à \lstinline{tn.right} celui construit à partir de \lstinline{points_right}, en appelant \lstinline{create_treap_from_points}.
+            \item Retournez \lstinline{tn}.
+        \end{itemize}
+
+        \item Exécutez le programme avec les points de la série de base :\\
+        \lstinline{points = [(1, 66), (2, 1), (4, 94), (5, 26), (8, 20), (9, 4), (10, 30)]}\\
+        Dessinez le treap obtenu et comparez-le avec celui de la correction de la série de base. Que remarquez-vous ?
+    \end{enumerate}
+
+    \lstinputlisting[language = python, linerange={1-3,31-}, consecutivenumbers=false]{code/treap_sans_rotation.py}
+
+    \begin{conseil}
+        \begin{itemize}
+            \item Le dernier élément d'une liste \lstinline{l} est \lstinline{l[len(l) - 1]} (ou plus simplement \lstinline{l[-1]}). On peut déballer un tuple dans deux variables : \lstinline{key, priority = (4, 94)}.
+            \item Si vous préférez, vous pouvez construire \lstinline{points_left} et \lstinline{points_right} en une ligne chacune avec une compréhension de liste : \lstinline{[pt for pt in sorted_points if pt[0] < key]}.
+            \item Sur l'exemple, le premier appel choisit $(4, 94)$ comme racine. Les points restants de clé plus petite sont $(1, 66)$ et $(2, 1)$ ; ceux de clé plus grande sont $(5, 26)$, $(8, 20)$, $(9, 4)$ et $(10, 30)$.
+        \end{itemize}
+    \end{conseil}
+
+    \begin{solution}
+        \textbf{Constructeur et fonction de construction du treap}
+        \lstinputlisting[language = python, linerange={1-7,35-51}]{solutions/treap_sans_rotation.py}
+
+        \textbf{Affichage obtenu:}
+        \lstinputlisting[language={}, style=treapbranches, numbers=none]{solutions/treap_sans_rotation_sortie.txt}
+
+        \textbf{Treap obtenu:}
+        \begin{center}
+            \includegraphics[scale=0.7]{img/treap_final.pdf}
+        \end{center}
+
+        On obtient \textbf{exactement le même treap} qu'avec les insertions et les rotations de la série de base. Ce n'est pas un hasard : lorsque les clés sont toutes différentes et les priorités aussi, il n'existe qu'un seul treap possible. La racine est forcément le point de priorité maximale, ce qui fixe aussi les points des sous-arbres gauche et droit, et le même raisonnement s'applique ensuite à chaque sous-arbre. Le treap ne dépend donc pas de l'ordre dans lequel on insère les points.
+    \end{solution}
+\end{Exercice}
+
+\end{document}

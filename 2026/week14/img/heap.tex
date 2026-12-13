@@ -1,0 +1,32 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{helvet}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=.75bp, y=-.75bp,
+    edge/.style={draw=black,line width=.75bp},
+    vertex/.style={
+        circle, draw=black, fill=white, line width=.75bp,
+        minimum size=30bp, inner sep=0pt,
+        font=\sffamily\fontsize{9bp}{11bp}\selectfont
+    }
+]
+    % Positions follow the PNG, with the origin at the top left.
+    \path[use as bounding box] (0,0) rectangle (331,241);
+
+    \draw[edge] (190.5,40.5) -- (107,80) (190.5,40.5) -- (264,80);
+    \draw[edge] (100,110) -- (50.5,139.5) (100,110) -- (140.5,139.5);
+    \draw[edge] (270.5,110.5) -- (220.5,139.5) (270.5,110.5) -- (310.5,139.5);
+    \draw[edge] (50.5,179.5) -- (20.5,200.5) (50.5,179.5) -- (70.5,200.5);
+    \draw[edge] (140.5,179.5) -- (120.5,200.5) (140.5,179.5) -- (170.5,200.5);
+
+    \foreach \value/\x/\y in {
+        11/190.5/20.5,
+        10/100/90, 7/270.5/90.5,
+        9/50.5/159.5, 5/140.5/159.5, 6/220.5/159.5, 4/310.5/159.5,
+        8/20.5/220.5, 2/70.5/220.5, 3/120.5/220.5, 1/170.5/220.5
+    } {
+        \node[vertex] at (\x,\y) {\value};
+    }
+\end{tikzpicture}
+\end{document}

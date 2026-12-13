@@ -1,0 +1,131 @@
+\documentclass[tikz,border=4bp]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{amsmath,bm}
+\usepackage[eulergreek]{sansmath}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,backgrounds,calc}
+
+% Rotations in a binary search tree.
+% Every element keeps its column (its x position) on both sides: a rotation
+% only changes the depths, never the in-order (left-to-right) order of the keys.
+
+\definecolor{xcol}{RGB}{31,111,180}   % node x
+\definecolor{ycol}{RGB}{214,96,26}    % node y
+\definecolor{tcol}{RGB}{110,110,110}  % subtrees
+\definecolor{mvcol}{RGB}{38,150,90}   % the only edge that moves (towards T2)
+
+\begin{document}
+\sansmath
+\begin{tikzpicture}[
+    line cap=round, line join=round,
+    edge/.style={line width=1.1pt, draw=black!75},
+    moved/.style={line width=1.8pt, draw=mvcol},
+    key/.style={
+        circle, minimum size=8.5mm, inner sep=0pt, line width=1.2pt,
+        font=\large\bfseries
+    },
+    keyx/.style={key, draw=xcol, fill=xcol!12, text=xcol!80!black},
+    keyy/.style={key, draw=ycol, fill=ycol!12, text=ycol!80!black},
+    guide/.style={dash pattern=on 2.5pt off 2pt, line width=.7pt},
+    rot/.style={line width=1.4pt, draw=black!70, -{Stealth[length=7pt,width=6pt]}},
+    seq/.style={font=\large, inner sep=1.5pt},
+]
+
+% ---------------------------------------------------------------------------
+% Geometry
+\def\dx{1.05}     % column width
+\def\dy{1.35}     % level height
+\def\axis{-3.85}  % y of the order axis
+\def\th{0.95}     % subtree triangle height
+\def\tw{0.44}     % subtree triangle half-width
+
+% A subtree: a rounded triangle hanging from its apex (#1), named #2, labelled #3.
+\newcommand{\subtree}[3]{%
+    \coordinate (#2) at (#1);
+    \filldraw[line width=1.1pt, draw=tcol, fill=black!6, rounded corners=1.5pt]
+        ($(#1)+(0,.05)$) -- ($(#1)+(-\tw,-\th)$) -- ($(#1)+(\tw,-\th)$) -- cycle;
+    \node[font=\bfseries, text=black!70] at ($(#1)+(0,-.62*\th)$) {#3};
+}
+
+% One panel. #1 = horizontal offset. #2..#6: level (0, 1 or 2) of T1, x, T2, y, T3.
+% #7 = parent of T1/T2/T3 as tree edges (drawn by the caller).
+\newcommand{\orderaxis}[1]{%
+    \begin{scope}[shift={(#1,0)}]
+        \draw[line width=.9pt, draw=black!45, -{Stealth[length=5pt]}]
+            (-.6,\axis) -- (4*\dx+.6,\axis);
+        \foreach \c/\lab/\col in {0/T_1/tcol, 1/x/xcol, 2/T_2/tcol, 3/y/ycol, 4/T_3/tcol} {
+            \fill[\col] (\c*\dx,\axis) circle (1.9pt);
+            \node[seq, text=\col, anchor=base] at (\c*\dx,\axis-.5) {$\lab$};
+        }
+        \foreach \c in {0,1,2,3} {
+            \node[text=black!50, anchor=base] at ({(\c+.5)*\dx},\axis-.5) {$<$};
+        }
+    \end{scope}
+}
+
+% ---------------------------------------------------------------------------
+% LEFT: y is the root, x is its left child.
+\begin{scope}[shift={(0,0)}]
+    \coordinate (Ly) at (3*\dx,0);
+    \coordinate (Lx) at (1*\dx,-\dy);
+    % order guides (drawn first, so they sit behind everything)
+    \draw[guide, ycol!70] (Ly) -- (3*\dx,\axis);
+    \draw[guide, xcol!70] (Lx) -- (1*\dx,\axis);
+    \foreach \c/\lvl in {0/2, 2/2, 4/1} {
+        \draw[guide, tcol!60] (\c*\dx,-\lvl*\dy-\th) -- (\c*\dx,\axis);
+    }
+    % edges
+    \draw[edge] (Ly) -- (Lx);
+    \draw[edge] (Ly) -- (4*\dx,-\dy);
+    \draw[edge] (Lx) -- (0,-2*\dy);
+    \draw[moved] (Lx) -- (2*\dx,-2*\dy);
+    % subtrees and keys
+    \subtree{0,-2*\dy}{LT1}{$T_1$}
+    \subtree{2*\dx,-2*\dy}{LT2}{$T_2$}
+    \subtree{4*\dx,-\dy}{LT3}{$T_3$}
+    \node[keyy] at (Ly) {$y$};
+    \node[keyx] at (Lx) {$x$};
+\end{scope}
+\orderaxis{0}
+
+% ---------------------------------------------------------------------------
+% RIGHT: x is the root, y is its right child.
+\def\off{7.9}
+\begin{scope}[shift={(\off,0)}]
+    \coordinate (Rx) at (1*\dx,0);
+    \coordinate (Ry) at (3*\dx,-\dy);
+    \draw[guide, xcol!70] (Rx) -- (1*\dx,\axis);
+    \draw[guide, ycol!70] (Ry) -- (3*\dx,\axis);
+    \foreach \c/\lvl in {0/1, 2/2, 4/2} {
+        \draw[guide, tcol!60] (\c*\dx,-\lvl*\dy-\th) -- (\c*\dx,\axis);
+    }
+    \draw[edge] (Rx) -- (Ry);
+    \draw[edge] (Rx) -- (0,-\dy);
+    \draw[edge] (Ry) -- (4*\dx,-2*\dy);
+    \draw[moved] (Ry) -- (2*\dx,-2*\dy);
+    \subtree{0,-\dy}{RT1}{$T_1$}
+    \subtree{2*\dx,-2*\dy}{RT2}{$T_2$}
+    \subtree{4*\dx,-2*\dy}{RT3}{$T_3$}
+    \node[keyx] at (Rx) {$x$};
+    \node[keyy] at (Ry) {$y$};
+\end{scope}
+\orderaxis{\off}
+
+% ---------------------------------------------------------------------------
+% Rotation arrows between the two trees
+\path (4*\dx+.6,0) -- (\off-.6,0) coordinate[pos=.5] (mid);
+\def\half{1.05}
+\draw[rot] ($(mid)+(-\half,-.55)$) -- node[above=-8pt, align=center]
+    {\textbf{Rotation droite}\\[-1pt]}
+    ($(mid)+(\half,-.55)$);
+\draw[rot] ($(mid)+(\half,-1.25)$) -- node[below=2pt, align=center]
+    {\textbf{Rotation gauche}\\[-1pt]}
+    ($(mid)+(-\half,-1.25)$);
+
+% The two orders are identical
+\node[font=\Huge\bfseries, text=black!55] at ($(mid|-0,\axis)+(0,-.33)$) {$=$};
+
+% ---------------------------------------------------------------------------
+\end{tikzpicture}
+\end{document}
