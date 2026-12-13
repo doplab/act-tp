@@ -72,8 +72,8 @@ Le but de cette séance est de comprendre les algorithmes probabilistes. Ceux-ci
         
         \item \lstinline{fingerprinting(p, message)} qui implémente l'algorithme de fingerprinting suivant:
               \begin{enumerate}
-                  \item Si \lstinline{p} est un nombre premier, calculez la valeur de hachage de la chaîne à l'aide de la fonction \lstinline{hash(...)}, puis calculez le reste de la division du résultat du hachage par \lstinline{p}.
-                  \item Sinon, affichez un message qui dit que le nombre n'est pas un nombre premier.    
+                  \item Si \lstinline{p} est un nombre premier, calculez la valeur de hachage de la chaîne à l'aide de la fonction \lstinline{hash(...)}, puis calculez le reste de la division du résultat du hachage par \lstinline{p} et retournez ce reste.
+                  \item Sinon, affichez un message indiquant que \lstinline{p} n'est pas un nombre premier (la fonction retourne alors implicitement \lstinline{None}).
               \end{enumerate}
     \end{enumerate}
 
